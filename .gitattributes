@@ -2,3 +2,5 @@
 mockup/v9/** -text
 components/v8/generated/** -text
 components/pricing/generated/** -text
+mockup/stockbot/** -text
+components/stockbot/generated/** -text

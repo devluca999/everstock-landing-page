@@ -27,6 +27,7 @@ function demoEvent(d: Doc<"demoBookings">, suffix = "") {
   set("uses_today", label(RUNS_ON, d.runsOn));
   set("wants", d.wants);
   set("best_times", d.bestTimes);
+  if (d.foundingInterest) set("founding_interest", "yes");
   set("booked_via", d.via === "cal" ? "Cal.com" : "Form (no booking link yet)");
   set("booking_uid", d.calUid);
   set("booking_status", d.trigger === "BOOKING_CANCELLED" ? "cancelled" : d.trigger === "BOOKING_RESCHEDULED" ? "rescheduled" : undefined);
@@ -59,6 +60,7 @@ export const request = mutation({
     phone: v.optional(v.string()),
     website: v.optional(v.string()),
     bestTimes: v.optional(v.string()),
+    foundingInterest: v.optional(v.boolean()),
     page: v.optional(v.string()),
     cta: v.optional(v.string()),
     referrer: v.optional(v.string()),
@@ -93,6 +95,7 @@ export const request = mutation({
       phone: opt(a.phone, 40),
       website: opt(a.website, 300),
       bestTimes: opt(a.bestTimes, 300),
+      foundingInterest: a.foundingInterest === true ? true : undefined,
       test: isTestLead(email, name) || undefined,
       page: opt(a.page, 200),
       cta: opt(a.cta, 60),

@@ -1,0 +1,17 @@
+/* Type roles. Three faces, three jobs — never swapped.
+   General Sans = display/titles · Space Grotesk = UI/body · Geist Mono = all data. */
+.es-display{font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-3xl);line-height:var(--leading-tight);letter-spacing:var(--tracking-display);color:var(--text-primary);margin:0}
+.es-title{font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-xl);line-height:var(--leading-snug);letter-spacing:var(--tracking-title);color:var(--text-primary);margin:0}
+.es-subtitle{font-family:var(--font-display);font-weight:var(--weight-medium);font-size:var(--text-md);line-height:var(--leading-snug);letter-spacing:var(--tracking-title);color:var(--text-primary);margin:0}
+.es-body{font-family:var(--font-ui);font-size:var(--text-sm);line-height:var(--leading-normal);color:var(--text-secondary);margin:0;text-wrap:pretty}
+.es-body-lg{font-family:var(--font-ui);font-size:var(--text-md);line-height:var(--leading-relaxed);color:var(--text-secondary);margin:0;text-wrap:pretty}
+.es-caption{font-family:var(--font-ui);font-size:var(--text-xs);line-height:var(--leading-normal);color:var(--text-muted);margin:0}
+
+/* The ONLY uppercase role in the system. Never a heading, button or badge. */
+.es-micro{font-family:var(--font-ui);font-size:var(--text-micro);font-weight:var(--weight-medium);line-height:1.2;letter-spacing:var(--tracking-micro);text-transform:uppercase;color:var(--text-faint);margin:0}
+
+/* Every price, quantity, identifier and lead time. Tabular figures, no exceptions. */
+.es-num{font-family:var(--font-mono);font-variant-numeric:var(--numeric-tabular);font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:var(--tracking-mono);color:var(--text-primary)}
+.es-num-lg{font-size:var(--text-lg);font-weight:var(--weight-medium)}
+.es-num-xl{font-size:var(--text-2xl);font-weight:var(--weight-medium)}
+.es-num-muted{color:var(--text-muted)}

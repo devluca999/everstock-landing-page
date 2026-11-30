@@ -31,6 +31,8 @@ export async function POST(req: Request) {
       phone: str(b, "phone", 40) || undefined,
       website: str(b, "website", 300) || undefined,
       bestTimes: str(b, "bestTimes", 300) || undefined,
+      // sent only when ticked: a Convex deployment without the field rejects the whole request
+      foundingInterest: b.foundingInterest === true || undefined,
       ...context(req, b),
     });
     return Response.json({ ok: true });

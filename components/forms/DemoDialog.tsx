@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { DEMO_ROLES, DEMO_TEAM, RUNS_ON } from "@/convex/forms";
 import { HONEYPOT } from "@/lib/intake";
+import { FOUNDING, plan, usd } from "@/lib/pricing.config";
 import { knownLead, openDemo, rememberLead } from "@/lib/cta";
 import { attribution, post, useDialog } from "./useDialog";
 import "./forms.css";
@@ -22,6 +23,7 @@ export default function DemoDialog() {
   const [lead, setLead] = useState<{ name?: string; email?: string }>({});
   const [meta, setMeta] = useState({ cta: "other", openedAt: 0 });
   const [first, setFirst] = useState("");
+  const [founding, setFounding] = useState(false);
 
   const { ref, close } = useDialog("es:demo", ["#book-demo"], () => openDemo("link"), ({ cta }) => {
     setMeta({ cta: cta || "other", openedAt: performance.now() });
@@ -52,6 +54,7 @@ export default function DemoDialog() {
         phone: val("phone"),
         website: val("website"),
         bestTimes: val("bestTimes"),
+        foundingInterest: f.get("foundingInterest") === "on",
         [HONEYPOT]: val(HONEYPOT),
         page: location.pathname,
         cta: meta.cta,
@@ -61,6 +64,7 @@ export default function DemoDialog() {
       });
       rememberLead({ name: val("name"), email: val("email").toLowerCase() });
       setFirst(val("name").split(/\s+/)[0]);
+      setFounding(f.get("foundingInterest") === "on");
       setTeam("");
       setPhase("sent");
     } catch (err) {
@@ -90,7 +94,10 @@ export default function DemoDialog() {
           {phase === "sent" ? (
             <div className="es-f-sent" aria-live="polite">
               <div className="es-f-done">
-                <p>Thanks{first ? `, ${first}` : ""}. Look for a calendar invite by email.</p>
+                <p>
+                  Thanks{first ? `, ${first}` : ""}. Look for a calendar invite by email.
+                  {founding ? " The founders will also talk founding pricing with you on the call." : ""}
+                </p>
                 <span className="es-f-stamp">Sent</span>
               </div>
               <div className="es-f-row">
@@ -173,6 +180,12 @@ export default function DemoDialog() {
                 </label>
                 <input id="dm-website" name="website" type="text" inputMode="url" autoComplete="url" placeholder="yourcompany.com" />
               </div>
+              <label className="es-f-check">
+                <input type="checkbox" name="foundingInterest" />
+                <span>
+                  Consider me for a founding spot: stockbot at {usd(FOUNDING.monthly)}/mo for my first {FOUNDING.months} months, then {usd(plan("stockbot").monthly!)}/mo. First {FOUNDING.seats} customers.
+                </span>
+              </label>
               <input className="es-f-hp" name={HONEYPOT} type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               {error ? (
                 <p className="es-f-error" role="alert">

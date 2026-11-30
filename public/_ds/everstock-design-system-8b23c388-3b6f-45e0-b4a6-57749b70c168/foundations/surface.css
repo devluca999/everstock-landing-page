@@ -1,0 +1,35 @@
+/* Surface construction. Every surface is five layers:
+   1 base fill · 2 matte pass · 3 grain · 4 reflective sheen · 5 content.
+   Plus a dual-stack shadow (ambient + key + inset top highlight). No exceptions. */
+.es-surface{position:relative;isolation:isolate;border-radius:var(--radius-md);border:1px solid var(--panel-border);background-color:var(--panel-base);background-image:var(--matte-dark);box-shadow:var(--elev-1)}
+.es-surface::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background-image:var(--grain-tex);background-size:var(--grain-size) var(--grain-size);opacity:var(--grain-surface);mix-blend-mode:var(--grain-blend)}
+.es-surface::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background-image:var(--sheen)}
+.es-surface > *{position:relative;z-index:1}
+
+/* Glass — ACTIVE / in-motion / ephemeral. Sharp hairline border over a blurred backdrop. */
+.es-glass{background-color:var(--glass-base);background-image:var(--glass-cast);border-color:var(--glass-border);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate))}
+
+/* Chrome — RESOLVED / committed / executed. Rare and intentional, dark mode only. */
+.es-chrome{background-color:transparent;background-image:var(--chrome-base);border-color:var(--chrome-border);color:var(--chrome-text)}
+.es-chrome::after{background-image:var(--chrome-sheen)}
+.es-chrome .es-num,.es-chrome .es-micro{color:inherit}
+
+/* Z-tiers */
+.es-z0{box-shadow:none;background-image:none}
+.es-z1{box-shadow:var(--elev-1)}
+.es-z2{box-shadow:var(--elev-2);--glass-blur:var(--glass-blur-strong)}
+.es-z2::before{opacity:var(--grain-foreground)}
+.es-z3{box-shadow:var(--elev-3);--glass-blur:var(--glass-blur-strong)}
+.es-z3::before{opacity:var(--grain-foreground)}
+
+/* Recessed well — filmstrip trays, input backing, table zebra base */
+.es-well{position:relative;border-radius:var(--radius-sm);background:var(--bg-inset);box-shadow:var(--elev-inset);border:1px solid var(--line-hairline)}
+
+/* State edges. Additive to the dual stack — they never replace it. */
+.es-state-active{border-color:var(--state-active-edge);box-shadow:var(--elev-1),var(--glow-active)}
+.es-state-attention{border-color:var(--state-attention-edge);box-shadow:var(--elev-1),var(--glow-attention)}
+.es-state-success{border-color:var(--state-success-edge);box-shadow:var(--elev-1),var(--glow-success)}
+.es-state-alert{border-color:var(--state-alert-edge);box-shadow:var(--elev-1),var(--glow-alert)}
+
+/* Hairline divider used inside surfaces */
+.es-rule{height:1px;border:0;margin:0;background:var(--line-hairline)}

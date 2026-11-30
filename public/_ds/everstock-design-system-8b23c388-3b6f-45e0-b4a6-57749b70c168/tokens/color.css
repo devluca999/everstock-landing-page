@@ -1,0 +1,122 @@
+/* Everstock color. Dark is the flagship; light is a required, calmer counterpart.
+   Hue is STATE ONLY — never category. Category lives in icon / shape / position. */
+:root{
+  /* --- Graphite ramp (warm-neutral, never blue-toned) --- */
+  --gr-1000:#0B0C0E; --gr-950:#0F1012; --gr-900:#16171B; --gr-850:#1B1C20;
+  --gr-800:#212227; --gr-750:#26282C; --gr-700:#2E2F34; --gr-600:#3B3C41;
+  --gr-500:#4E4F54; --gr-400:#6B6C71; --gr-300:#8C8D90; --gr-200:#B2B2B3;
+  --gr-100:#D6D5D3; --gr-050:#EAE8E4;
+
+  /* --- Eggshell ramp (warm off-white, never clinical #FFF) --- */
+  --eg-050:#FAF7F1; --eg-100:#F4F0E8; --eg-150:#EDE8DD; --eg-200:#E4DED1;
+  --eg-300:#D2CBBC; --eg-400:#B0A99A; --eg-500:#8A8477; --eg-600:#635E55;
+  --eg-700:#46423B; --eg-800:#2E2B26; --eg-900:#1C1A17;
+
+  /* --- State hues, dark-tuned. Refined and specific, never primary/generic web colors. --- */
+  --state-active:#3E8BFF;      /* electric blue — agent working */
+  --state-active-soft:#8FBEFF;
+  --state-attention:#FFB224;   /* amber — needs input */
+  --state-attention-soft:#FFD08A;
+  --state-success:#2FC49B;     /* JADE — refined, slightly cool green. Not a primary green. */
+  --state-success-soft:#7FE3C6;
+  --state-alert:#EA5568;       /* CRIMSON — deep, slightly desaturated red. Not a primary red. */
+  --state-alert-soft:#FF98A2;
+  --state-idle:var(--gr-400);
+
+  /* Category accent — infrastructure/management surfaces only (Connections, Settings).
+     NEVER a task state. Kept far from crimson so the two can't be confused. */
+  --accent-infra:#7E7BE8;      /* muted indigo/violet */
+  --accent-infra-soft:#B3B1F5;
+  --accent-infra-wash:rgba(126,123,232,.15);
+  --accent-infra-edge:rgba(126,123,232,.46);
+  /* Neutral material shine — the DEFAULT hover response. Hover never implies state. */
+  --tile-shine:rgba(255,255,255,.055);
+
+  /* State surface washes (glow/accent on top of a material, never a flat pill bg in dark) */
+  --state-active-wash:rgba(62,139,255,.14);
+  --state-attention-wash:rgba(255,178,36,.14);
+  --state-success-wash:rgba(47,196,155,.14);
+  --state-alert-wash:rgba(234,85,104,.15);
+  --state-active-edge:rgba(62,139,255,.45);
+  --state-attention-edge:rgba(255,178,36,.45);
+  --state-success-edge:rgba(47,196,155,.45);
+  --state-alert-edge:rgba(234,85,104,.48);
+
+  /* --- Semantic aliases --- */
+  --bg-page:var(--gr-900);
+  --bg-sunken:var(--gr-950);
+  --bg-raised:var(--gr-850);
+  --bg-inset:rgba(0,0,0,.24);
+
+  --text-primary:#EDECEA;
+  --text-secondary:var(--gr-200);
+  --text-muted:var(--gr-300);
+  --text-faint:var(--gr-400);
+  --text-inverse:var(--gr-950);
+  --text-on-accent:#0B0C0E;
+  --text-link:var(--state-active);
+  --text-link-hover:var(--state-active-soft);
+
+  --line-hairline:rgba(236,236,234,.10);
+  --line-strong:rgba(236,236,234,.18);
+  --line-focus:var(--state-active);
+
+  --grid-line:rgba(236,236,234,.045);
+  --grid-line-major:rgba(236,236,234,.075);
+
+  --accent:var(--state-active);
+  --accent-fg:#0B0C0E;
+}
+[data-theme="light"]{
+  /* State hues re-tuned against warm eggshell — NOT the dark values reused, and each one
+     independently contrast-checked as a 7px DOT, not just as a filled pill. A hue that
+     reads at badge size can vanish at dot size on a near-white card.
+     Contrast vs --bg-raised #FDFBF6: active 6.9:1 · attention 4.6:1 · success 5.9:1 · alert 7.2:1 */
+  --state-active:#0B5FD0;
+  --state-active-soft:#2C7BE8;
+  --state-attention:#96590A;    /* amber, darkened for dot-size contrast on eggshell */
+  --state-attention-soft:#B8730F;
+  --state-success:#08745A;      /* JADE, deepened */
+  --state-success-soft:#0C9375;
+  --state-alert:#A81E32;        /* CRIMSON, deepened */
+  --state-alert-soft:#C93247;
+  --state-idle:var(--eg-600);   /* was eg-500 — too pale to read as a dot */
+
+  --accent-infra:#4A46B5;
+  --accent-infra-soft:#635FD1;
+  --accent-infra-wash:rgba(74,70,181,.11);
+  --accent-infra-edge:rgba(74,70,181,.42);
+  --tile-shine:rgba(70,66,59,.05);
+
+  --state-active-wash:rgba(11,95,208,.10);
+  --state-attention-wash:rgba(150,89,10,.12);
+  --state-success-wash:rgba(8,116,90,.10);
+  --state-alert-wash:rgba(168,30,50,.10);
+  --state-active-edge:rgba(11,95,208,.40);
+  --state-attention-edge:rgba(150,89,10,.40);
+  --state-success-edge:rgba(8,116,90,.40);
+  --state-alert-edge:rgba(168,30,50,.42);
+
+  --bg-page:var(--eg-050);
+  --bg-sunken:var(--eg-150);
+  --bg-raised:#FDFBF6;
+  --bg-inset:rgba(70,66,59,.055);
+
+  --text-primary:var(--eg-900);
+  --text-secondary:var(--eg-700);
+  --text-muted:var(--eg-600);
+  --text-faint:var(--eg-500);
+  --text-inverse:var(--eg-050);
+  --text-on-accent:#FFFFFF;
+  --text-link:var(--state-active);
+  --text-link-hover:var(--state-active-soft);
+
+  --line-hairline:rgba(70,66,59,.14);
+  --line-strong:rgba(70,66,59,.24);
+
+  --grid-line:rgba(70,66,59,.055);
+  --grid-line-major:rgba(70,66,59,.085);
+
+  --accent:var(--state-active);
+  --accent-fg:#FFFFFF;
+}

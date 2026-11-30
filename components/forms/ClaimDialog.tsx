@@ -27,7 +27,7 @@ const FIT: Record<string, string> = {
 };
 
 type Phase = "form" | "sending" | "sent";
-type Claim = { id: string; submission: number; email: string; name: string; planFit: string | null };
+type Claim = { id: string; submission: number; email: string; name: string; planFit: string | null; wantsDemo: boolean };
 
 export default function ClaimDialog() {
   const [phase, setPhase] = useState<Phase>("form");
@@ -72,6 +72,7 @@ export default function ClaimDialog() {
         website: val("website"),
         phone: val("phone"),
         smsConsent: f.get("smsConsent") === "on",
+        wantsDemo: f.get("wantsDemo") === "on",
         heardFrom: askHeard ? val("heardFrom") : "",
         [HONEYPOT]: val(HONEYPOT),
         page: location.pathname,
@@ -84,7 +85,7 @@ export default function ClaimDialog() {
       const name = val("name");
       const email = val("email").toLowerCase();
       rememberLead({ name, email });
-      setClaim({ id: c?.id ?? "", submission: c?.submission ?? 0, email, name, planFit: (j.planFit as string) ?? null });
+      setClaim({ id: c?.id ?? "", submission: c?.submission ?? 0, email, name, planFit: (j.planFit as string) ?? null, wantsDemo: f.get("wantsDemo") === "on" });
       setPhase("sent");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -143,7 +144,7 @@ export default function ClaimDialog() {
                 <span className="es-f-stamp">Claimed</span>
               </div>
               {claim.planFit && FIT[claim.planFit] ? <p className="es-f-fit">{FIT[claim.planFit]}</p> : null}
-              {claim.planFit === "Book a demo" ? (
+              {claim.planFit === "Book a demo" || claim.wantsDemo ? (
                 <div>
                   <button
                     type="button"
@@ -153,7 +154,7 @@ export default function ClaimDialog() {
                       openDemo("claim-success");
                     }}
                   >
-                    Book a demo
+                    {claim.wantsDemo ? "Pick a demo time" : "Book a demo"}
                   </button>
                 </div>
               ) : null}
@@ -265,6 +266,10 @@ export default function ClaimDialog() {
                   <span>OK to text me about my Everstock setup</span>
                 </label>
               ) : null}
+              <label className="es-f-check">
+                <input type="checkbox" name="wantsDemo" />
+                <span>I&apos;d also like a 30 minute demo with the founders</span>
+              </label>
               {askHeard ? (
                 <div className="es-f-line">
                   <label htmlFor="cl-heard">

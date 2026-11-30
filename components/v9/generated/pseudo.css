@@ -2,17 +2,18 @@
 .scp0:hover{color:rgb(var(--ink)) !important}
 .scp1:hover{text-decoration-color:rgb(var(--ink)) !important}
 .scp2:hover{background:rgb(var(--hi)) !important;color:rgb(var(--bg)) !important;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
-.scp3:active{transform:scale(0.985) !important}
-.scp4:hover{opacity:1 !important}
-.scp5:hover{background:#000000 !important;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
-.scp6:hover{box-shadow:inset 0 0 0 1px rgb(var(--ink) / 0.18) !important}
-.scp7:hover{background:rgb(var(--ink)) !important;color:rgb(var(--bg)) !important}
-.scp8:focus{border-bottom:1.5px solid #1A1B1F !important}
-.scp9:hover{border-color:rgb(var(--bg) / 0.44) !important}
-.scpa:hover{border-color:rgb(var(--ink) / 0.5) !important}
-.scpb:hover{background:#FFFFFF !important}
-.scpc:hover{color:rgb(var(--ink)) !important;text-decoration-color:rgb(var(--ink)) !important}
-.scpd:hover{border-color:rgb(var(--ink)) !important;background:rgb(var(--bg) / 0.5) !important;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
-.scpe:hover{box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
-.scpf:hover{background:rgba(26,27,31,0.06) !important}
-.scpg:focus{border:1.5px solid #1A1B1F !important}
+.scp3:focus{outline:2px solid rgb(var(--ink)) !important;outline-offset:3px !important}
+.scp4:active{transform:scale(0.985) !important}
+.scp5:hover{opacity:1 !important}
+.scp6:hover{background:#000000 !important;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
+.scp7:hover{box-shadow:inset 0 0 0 1px rgb(var(--ink) / 0.18) !important}
+.scp8:hover{background:rgb(var(--ink)) !important;color:rgb(var(--bg)) !important}
+.scp9:focus{border-bottom:1.5px solid #1A1B1F !important}
+.scpa:hover{border-color:rgb(var(--bg) / 0.44) !important}
+.scpb:hover{border-color:rgb(var(--ink) / 0.5) !important}
+.scpc:hover{background:#FFFFFF !important}
+.scpd:hover{color:rgb(var(--ink)) !important;text-decoration-color:rgb(var(--ink)) !important}
+.scpe:hover{border-color:rgb(var(--ink)) !important;background:rgb(var(--bg) / 0.5) !important;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
+.scpf:hover{box-shadow:0 10px 22px -10px rgba(0,0,0,0.5) !important}
+.scpg:hover{background:rgba(26,27,31,0.06) !important}
+.scph:focus{border:1.5px solid #1A1B1F !important}

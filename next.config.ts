@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
     // the v3 Journey page was removed (2026-10-02); old links land on the home page
     return [{ source: "/journey", destination: "/", permanent: true }];
   },
+  async rewrites() {
+    // stockbot.tryeverstock.com is the same deployment: its root is the stockbot page (app/stockbot)
+    return {
+      beforeFiles: [{ source: "/", has: [{ type: "host", value: "stockbot.tryeverstock.com" }], destination: "/stockbot" }],
+    };
+  },
   async headers() {
     return [
       {

@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef } from "react";
  * sign-up and Cal.com). Locks the page scroll while open, closes on Escape / backdrop, gives
  * focus back.
  */
-export function useDialog(event: string, hashes: string[], arrive: () => void, onOpen: (detail: { cta?: string }) => void) {
+export function useDialog(event: string, hashes: string[], arrive: () => void, onOpen: (detail: { cta?: string; file?: File }) => void) {
   const ref = useRef<HTMLDialogElement>(null);
   const returnTo = useRef<Element | null>(null);
   const openRef = useRef(onOpen);
@@ -18,7 +18,7 @@ export function useDialog(event: string, hashes: string[], arrive: () => void, o
     arriveRef.current = arrive;
   });
 
-  const open = useCallback((detail: { cta?: string } = {}) => {
+  const open = useCallback((detail: { cta?: string; file?: File } = {}) => {
     const d = ref.current;
     if (!d) return;
     if (!d.open) {

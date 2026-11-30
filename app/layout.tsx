@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { themeScript, scrollScript, appScript, appLinkCss } from "./head-scripts";
 import FeedbackDialog from "@/components/feedback/FeedbackDialog";
+import BillCheckDialog from "@/components/forms/BillCheckDialog";
 import ClaimDialog from "@/components/forms/ClaimDialog";
 import DemoDialog from "@/components/forms/DemoDialog";
 import { siteConfig, siteScript } from "@/lib/siteConfig";
@@ -98,6 +99,7 @@ export default function RootLayout({
         {children}
         <FeedbackDialog />
         <ClaimDialog />
+        <BillCheckDialog />
         <DemoDialog />
       </body>
     </html>

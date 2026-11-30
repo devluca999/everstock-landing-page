@@ -15,7 +15,7 @@ import type { SiteConfig } from "./siteConfig";
 
 export type Seats = { total: number; claimed: number | null };
 
-const FALLBACK: SiteConfig = { launchMode: "prelaunch", signupUrl: null, bookingUrl: null, foundingEndDate: null };
+const FALLBACK: SiteConfig = { launchMode: "prelaunch", signupUrl: null, bookingUrl: null, foundingEndDate: null, billCheckUrl: null, billCheckApi: null, signInUrl: "https://app.tryeverstock.com/sign-in", billCheckReports: false, stockbotUrl: null };
 export const site = (): SiteConfig =>
   (typeof window !== "undefined" && (window as unknown as { __ES_SITE?: SiteConfig }).__ES_SITE) || FALLBACK;
 
@@ -80,8 +80,25 @@ const readRef = () => {
   }
 };
 
-function signupHref() {
+/** The header's "Sign in": the app's sign-in page (it offers create-account too). */
+export const signInHref = () => site().signInUrl || FALLBACK.signInUrl;
+/** The stockbot page (STOCKBOT_URL), or null while its links stay hidden. */
+export const stockbotHref = () => site().stockbotUrl;
+
+/** Plan buttons that sign up for something other than stockbot (data-cta → app plan id). */
+// tb: the home page's Base tier; sc: /pricing's scene card, which claims only on the Base scene
+// (Scale and Enterprise there book a demo). /pricing prefixes its keys with "pricing-".
+const CTA_PLAN: Record<string, string> = { tb: "base", sc: "base" };
+
+/**
+ * Sign-up link (live): /sign-up?plan=stockbot|base, founding=1 on stockbot while seats remain,
+ * ref from the referral cookie. The app keeps them through Clerk into checkout.
+ */
+function signupHref(cta = "other") {
   const u = new URL(site().signupUrl!);
+  const plan = CTA_PLAN[cta.replace(/^pricing-/, "")] || "stockbot";
+  u.searchParams.set("plan", plan);
+  if (plan === "stockbot" && seatsLeft(seats) !== 0) u.searchParams.set("founding", "1");
   const ref = readRef();
   if (ref) u.searchParams.set("ref", ref);
   return u.toString();
@@ -91,10 +108,31 @@ function signupHref() {
 export function openClaim(cta = "other", e?: { preventDefault?: () => void }) {
   if (e && e.preventDefault) e.preventDefault();
   if (isLive()) {
-    location.assign(signupHref());
+    location.assign(signupHref(cta));
     return;
   }
   window.dispatchEvent(new CustomEvent("es:claim", { detail: { cta } }));
+}
+
+/* ---------- The free bill check (eBRAiN strategies/bill-check-funnel-gtm) ---------- */
+
+/** True once BILL_CHECK_API_URL is set, i.e. the web check reaches the app's bill-check backend. */
+export const billCheckOpen = () => !!site().billCheckApi;
+
+/** The note under a free-check button: what it costs, and whether it runs yet. */
+export const billCheckNote = () => (billCheckOpen() ? "Free. No account." : "Free. No account. Opening soon.");
+
+/** Hashes that open the bill check form on arrival. */
+export const BILL_CHECK_HASHES = ["#bill-check-form"];
+
+/**
+ * "Upload a bill. We check it free." Always opens the web check (components/forms/BillCheckDialog.tsx,
+ * the `es:billcheck` event), never the claim form: each button opens what it says (Luca,
+ * 2026-11-25). BILL_CHECK_URL (the text channel, e.g. an sms: link) is offered inside it.
+ */
+export function openBillCheck(cta = "other", e?: { preventDefault?: () => void }, file?: File) {
+  if (e && e.preventDefault) e.preventDefault();
+  window.dispatchEvent(new CustomEvent("es:billcheck", { detail: file ? { cta, file } : { cta } }));
 }
 
 /* ---------- Book a demo ---------- */

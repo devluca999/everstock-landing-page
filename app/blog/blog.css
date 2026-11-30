@@ -1,0 +1,127 @@
+/* Field notes (/blog): a plain reading page in the site's graphite and eggshell. */
+.fn {
+  --fn-bg: #16171b;
+  --fn-ink: 244 241 234;
+  min-height: 100dvh;
+  background: var(--fn-bg);
+  color: rgb(var(--fn-ink));
+  font-family: "General Sans", "Space Grotesk", system-ui, sans-serif;
+}
+.fn-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 96px;
+}
+@media (min-width: 768px) {
+  .fn-wrap {
+    padding: 40px 24px 128px;
+  }
+}
+.fn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgb(var(--fn-ink) / 0.14);
+}
+.fn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.fn-back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: rgb(var(--fn-ink) / 0.72);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: rgb(var(--fn-ink) / 0.3);
+}
+.fn-back:hover {
+  color: rgb(var(--fn-ink));
+}
+.fn-eyebrow {
+  margin: 56px 0 10px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--fn-ink) / 0.64);
+}
+.fn h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.fn-intro {
+  margin: 18px 0 0;
+  max-width: 54ch;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgb(var(--fn-ink) / 0.74);
+}
+.fn-list {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(var(--fn-ink) / 0.14);
+}
+.fn-list li {
+  border-bottom: 1px solid rgb(var(--fn-ink) / 0.14);
+}
+.fn-list a {
+  display: grid;
+  gap: 6px;
+  padding: 22px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.fn-list a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.fn-list h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.fn-date {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgb(var(--fn-ink) / 0.6);
+}
+.fn-sum,
+.fn-body p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: rgb(var(--fn-ink) / 0.76);
+}
+.fn-body {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+}
+.fn-empty {
+  margin: 48px 0 0;
+  padding: 22px 0;
+  border-top: 1px solid rgb(var(--fn-ink) / 0.14);
+  border-bottom: 1px solid rgb(var(--fn-ink) / 0.14);
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: rgb(var(--fn-ink) / 0.76);
+}

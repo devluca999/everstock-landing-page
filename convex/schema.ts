@@ -40,8 +40,10 @@ export default defineSchema({
     workEmail: v.optional(v.string()),
     waitlist: v.optional(v.boolean()),
     foundingInterest: v.optional(v.boolean()),
+    // the claim form's "also a demo with the founders" box (2026-11-25)
+    wantsDemo: v.optional(v.boolean()),
     // silent context, for attribution and follow-up
-    source: v.optional(v.string()), // claim | stock-plan (older rows: waitlist | book-demo | …)
+    source: v.optional(v.string()), // claim | stock-plan | bill-check (older rows: waitlist | book-demo | …)
     page: v.optional(v.string()), // the path the form was sent from
     cta: v.optional(v.string()), // which button opened it (hero, nav, pricing-base, …)
     referrer: v.optional(v.string()),
@@ -73,6 +75,7 @@ export default defineSchema({
     phone: v.optional(v.string()),
     website: v.optional(v.string()),
     bestTimes: v.optional(v.string()), // fallback form only
+    foundingInterest: v.optional(v.boolean()), // "consider me for a founding spot" (fallback form, 2026-11-25)
     startAt: v.optional(v.number()), // the booked time (Cal.com)
     endAt: v.optional(v.number()),
     timeZone: v.optional(v.string()),
