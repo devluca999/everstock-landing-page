@@ -29,8 +29,8 @@ const checks = [
   [p("scale", "yearly").amount, "$999"],
   [p("scale", "yearly").billed, ""],
   [termsFor(plan("scale"), "yearly"), "Annual contract, billed quarterly or annually."],
-  [p("enterprise", "monthly").pre + " " + p("enterprise", "monthly").amount + p("enterprise", "monthly").per, "From $2,500/mo"],
-  [p("enterprise", "yearly").amount, "$2,500"],
+  [p("enterprise", "monthly").pre + p("enterprise", "monthly").amount + p("enterprise", "monthly").per, "Talk to us"],
+  [p("enterprise", "yearly").amount, "Talk to us"],
   [termsFor(plan("enterprise"), "monthly"), "Annual contract, billed quarterly or annually. Custom pricing."],
   // the free entry row (eBRAiN strategies/bill-check-funnel-gtm): free, never a plan, no account
   [FREE_CHECK.amount, "$0"],

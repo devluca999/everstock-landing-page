@@ -28,30 +28,55 @@
     ]
   },
   {
-    "id": "bill-check",
+    "id": "problem",
     "footer": false,
     "blocks": [
+      {
+        "p": "Sound familiar?"
+      },
+      {
+        "p": "POs, supplier chasing and invoice reconciliation eat your week."
+      },
+      {
+        "p": "You’re always firefighting, never sure what’s coming."
+      },
+      {
+        "p": "Running out of stock shouldn’t be the cost of growing."
+      },
       {
         "p": "The free bill check"
       },
       {
         "h": 2,
-        "text": "Send us the bills. We check them."
+        "text": "Upload a bill. We check it free."
       },
       {
-        "p": "Text stockbot two bills from the same supplier. It checks them and answers in the same thread with what it found. Free, with no account and no card."
+        "p": "$0"
       },
       {
-        "p": "How the check works"
+        "p": "One bill"
       },
       {
-        "p": "Send two bills Two bills from the same supplier, as photos or PDFs. Bills you have already paid work."
+        "p": "No account"
       },
       {
-        "p": "stockbot reads them back It lists the supplier, items, quantities and prices it read, so you see exactly what it took from the page."
+        "p": "Files never stored"
       },
       {
-        "p": "You see what changed Prices that went up since the last bill and charges that appear twice. Add a packing slip and it flags items billed beyond what arrived."
+        "p": "Upload one supplier bill, a photo or a PDF. stockbot reads every line and shows what it found, money first: totals that do not add up, charges that appear twice, fees the bill contradicts."
+      },
+      {
+        "h": 3,
+        "text": "How the check works"
+      },
+      {
+        "p": "Upload one bill A photo or PDF of one supplier bill. A bill you have already paid works."
+      },
+      {
+        "p": "stockbot reads it back It lists the supplier, items, quantities and prices it read, so you see exactly what it took from the page."
+      },
+      {
+        "p": "You see what it found Money first, then each line it flagged: totals that do not add up, charges that appear twice, fees the bill contradicts. Each comes with a note ready to send the supplier. Add last month's bill and it checks for price drift; add the packing slip and it checks what arrived."
       },
       {
         "p": "What a first check cannot judge: a first order from a supplier, or a price rise the supplier made for every customer. Once orders run through Everstock, every later bill is checked against its order."
@@ -64,46 +89,22 @@
         "text": "Your bills stay yours."
       },
       {
-        "p": "Start with a paid bill A bill you have already paid is enough to show price changes and duplicates."
+        "p": "Start with a paid bill A bill you have already paid is enough."
       },
       {
         "p": "Cross out bank details The check only needs the supplier, items, quantities and prices."
       },
       {
-        "p": "Deleted after the check Bills sent for a free check are deleted once the check is done."
+        "p": "Files never stored Everstock reads your files and never keeps them. The figures it read stay with your number for a week so your next bill is checked against this one, then they are deleted unless you sign up."
+      },
+      {
+        "p": "Never used for anyone else Nothing you send is used to check anyone else's bills."
       },
       {
         "p": "Only what was read The result shows exactly what stockbot read from the page, and nothing else."
       },
       {
         "p": "No logins No accounting or bank logins. Bills only."
-      }
-    ]
-  },
-  {
-    "id": "problem",
-    "footer": false,
-    "blocks": [
-      {
-        "p": "POs, supplier chasing and invoice reconciliation eat your week."
-      },
-      {
-        "p": "You’re always firefighting, never sure what’s coming."
-      },
-      {
-        "p": "Running out of stock shouldn’t be the cost of growing."
-      },
-      {
-        "p": "We’ve chased the same late shipments. So we built the thing we wished we had."
-      },
-      {
-        "p": "Right part, first time"
-      },
-      {
-        "p": "Built with operators"
-      },
-      {
-        "p": "Pilots live"
       }
     ]
   },
@@ -161,18 +162,30 @@
     ]
   },
   {
-    "id": "workflows",
+    "id": "who-its-for",
     "footer": false,
     "blocks": [
       {
+        "p": "Products or services"
+      },
+      {
         "h": 2,
-        "text": "The supply work that runs itself."
+        "text": "Make it, resell it, or use it on the job. One product runs under all three."
       },
       {
-        "p": "Hi Dana, PO-2288 was due to ship 10 Mar and hasn’t moved. Can you confirm a new ship date?"
+        "p": "If your business buys, stocks or uses up physical goods, Everstock handles the paperwork around them. stockbot proposes, and you approve every order."
       },
       {
-        "p": "Sorry for the delay. We can ship the 96 pad sets on 12 Mar, ETA 14 Mar."
+        "p": "01 · Auto, electronics, industrial, hardware Make it Your hardware's supply chain, run by text. Parts, bills of materials and builds, bought against what you build. Bills checked Orders approved Deliveries matched Claims chased Also works forHardware founders moving into production, and workshops that build in small batches"
+      },
+      {
+        "p": "02 · Distribution, wholesale, online stores Resell it Buy it, stock it, sell it on, and see the margin on every item. Bills checked Orders approved Deliveries matched Claims chased Also works forShops that resell what they buy, online or off"
+      },
+      {
+        "p": "03 · Parts, consumables, equipment Use it to deliver a service Supplies used up on the job, reordered before they run out. Bills checked Orders approved Deliveries matched Claims chased Also works forService businesses that stock their own parts and supplies"
+      },
+      {
+        "p": "Focusing on firstTeams of 1 to 20 that buy from the same suppliers every week."
       }
     ]
   },
@@ -187,12 +200,64 @@
     ]
   },
   {
+    "id": "claims",
+    "footer": false,
+    "blocks": [
+      {
+        "p": "Claims and warranty"
+      },
+      {
+        "h": 2,
+        "text": "Warranty claims, filed and chased until the credit lands."
+      },
+      {
+        "p": "For any supplier or manufacturer. Everstock builds each claim from the paperwork you already have, and nothing is sent until you approve it."
+      },
+      {
+        "p": "Register When a part goes in, Everstock logs the serial, the purchase and the install date, so the proof is ready before anything fails."
+      },
+      {
+        "p": "File It builds the packet each manufacturer or supplier asks for, checks it against their rules, and files it once you approve."
+      },
+      {
+        "p": "Chase It follows up until there is an answer, and when a claim is denied it drafts the appeal with the missing proof."
+      },
+      {
+        "p": "Reconcile It matches the credit or the replacement part to the claim, so nothing is left open on your books."
+      },
+      {
+        "p": "Worked example · HVAC"
+      },
+      {
+        "p": "A compressor fails eight months after install."
+      },
+      {
+        "p": "The tech texts a photo of the data plate. Everstock finds the unit's registration and install date, builds the claim the manufacturer's way, and follows it to the credit."
+      },
+      {
+        "p": "Registered Install, Mar 4"
+      },
+      {
+        "p": "Filed Packet checked against the maker's rules"
+      },
+      {
+        "p": "Chased Follow-up sent on day 10"
+      },
+      {
+        "p": "Reconciled Credit matched to the replacement part"
+      },
+      {
+        "p": "Example"
+      }
+    ]
+  },
+  {
     "id": "plan",
     "footer": false,
     "blocks": [
       {
         "h": 2,
-        "text": "Up and running in days."
+        "text": "Simple setup, straight out of the box."
       },
       {
         "p": "02 Review your live model."
@@ -212,6 +277,9 @@
       {
         "h": 2,
         "text": "Land with stockbot. Expand with Everstock."
+      },
+      {
+        "p": "The path, priced"
       },
       {
         "h": 3,
@@ -262,7 +330,7 @@
       },
       {
         "a": "How it works",
-        "href": "#workflows"
+        "href": "#capabilities"
       },
       {
         "a": "Industries",
@@ -285,6 +353,10 @@
       },
       {
         "p": "Company"
+      },
+      {
+        "a": "Field notes",
+        "href": "/blog"
       }
     ]
   }

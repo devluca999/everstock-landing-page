@@ -1,0 +1,15 @@
+/* Shared control chrome for form primitives. Components layer variants on top. */
+.es-control{font-family:var(--font-ui);font-size:var(--text-sm);color:var(--text-primary);height:var(--control-h-md);padding:0 var(--pad-control-x);border-radius:var(--radius-sm);border:1px solid var(--line-hairline);background:var(--bg-inset);box-shadow:var(--elev-inset);transition:border-color var(--dur-fast) var(--ease-standard),box-shadow var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard);width:100%;display:block}
+.es-control::placeholder{color:var(--text-faint)}
+.es-control:hover:not(:disabled){border-color:var(--line-strong)}
+.es-control:focus{outline:none;border-color:var(--state-active);box-shadow:var(--elev-inset),0 0 0 3px var(--state-active-wash)}
+.es-control:disabled{opacity:.45;cursor:not-allowed}
+.es-control[aria-invalid="true"]{border-color:var(--state-alert);box-shadow:var(--elev-inset),0 0 0 3px var(--state-alert-wash)}
+.es-control-sm{height:var(--control-h-sm);font-size:var(--text-xs);padding:0 var(--space-4)}
+.es-control-lg{height:var(--control-h-lg);font-size:var(--text-md)}
+.es-control-mono{font-family:var(--font-mono);font-variant-numeric:var(--numeric-tabular)}
+textarea.es-control{height:auto;padding:var(--pad-control-y) var(--pad-control-x);line-height:var(--leading-normal);resize:vertical}
+
+.es-field-row{display:flex;flex-direction:column;gap:var(--space-3)}
+.es-hint{font-family:var(--font-ui);font-size:var(--text-2xs);color:var(--text-faint);margin:0}
+.es-hint-error{color:var(--state-alert)}

@@ -1,0 +1,83 @@
+/* Dual-stack shadows only. A single-stop box-shadow is forbidden in this system.
+   Every elevated surface = ambient (large/soft) + key (tight/directional) + inset top highlight.
+   The three tiers are deliberately far apart: Z-1 must read as clearly lifted off the
+   field, and Z-2 must read as clearly floating above Z-1 in a still frame, no motion. */
+:root{
+  --elev-0:none;
+
+  /* Z-0 — the field recedes. Vignette + inner darkening, no cast shadow. */
+  --field-vignette:inset 0 0 180px 50px rgba(0,0,0,.55), inset 0 0 420px 140px rgba(0,0,0,.28); /* @kind shadow */
+
+  /* Z-1 — mid-layer: stage module, hub tiles, standard panels. */
+  --elev-1:
+    0 16px 34px -12px rgba(0,0,0,.60),
+    0 4px 9px -3px rgba(0,0,0,.55),
+    0 1px 2px rgba(0,0,0,.40),
+    inset 0 1px 0 rgba(255,255,255,.075);
+
+  /* Z-2 — foreground: expanded oval, modals, anything over a Z-1 surface.
+     Deliberately a large jump from Z-1, not an increment. */
+  --elev-2:
+    0 44px 88px -20px rgba(0,0,0,.82),
+    0 14px 30px -8px rgba(0,0,0,.66),
+    0 3px 6px -1px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 -1px 0 rgba(0,0,0,.35);
+
+  /* Z-3 — reserved: the single topmost element in a stack (expanded oval over a modal). */
+  --elev-3:
+    0 76px 150px -26px rgba(0,0,0,.90),
+    0 28px 56px -12px rgba(0,0,0,.74),
+    0 5px 10px -2px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.15),
+    inset 0 -1px 0 rgba(0,0,0,.40);
+
+  /* Recessed wells (input fields, filmstrip trays) — the inverse of elevation. */
+  --elev-inset:
+    inset 0 2px 4px rgba(0,0,0,.50),
+    inset 0 1px 1px rgba(0,0,0,.35),
+    inset 0 -1px 0 rgba(255,255,255,.045);
+
+  /* State glows — added to, never replacing, the dual stack */
+  --glow-active:0 0 0 1px var(--state-active-edge), 0 0 28px -6px rgba(62,139,255,.55);
+  --glow-attention:0 0 0 1px var(--state-attention-edge), 0 0 28px -6px rgba(255,178,36,.50);
+  --glow-success:0 0 0 1px var(--state-success-edge), 0 0 28px -6px rgba(47,196,155,.48);
+  --glow-alert:0 0 0 1px var(--state-alert-edge), 0 0 28px -6px rgba(234,85,104,.55);
+  --glow-infra:0 0 0 1px var(--accent-infra-edge), 0 0 28px -6px rgba(126,123,232,.50);
+}
+[data-theme="light"]{
+  /* Shadows soften in light mode. They never vanish — surfaces would go flat.
+     The Z-1 → Z-2 jump stays proportionally as large as it is in dark. */
+  --field-vignette:inset 0 0 160px 50px rgba(70,66,59,.10), inset 0 0 380px 130px rgba(70,66,59,.05); /* @kind shadow */
+
+  --elev-1:
+    0 12px 26px -10px rgba(46,43,38,.22),
+    0 3px 6px -2px rgba(46,43,38,.16),
+    0 1px 1px rgba(46,43,38,.10),
+    inset 0 1px 0 rgba(255,255,255,.85);
+
+  --elev-2:
+    0 34px 66px -18px rgba(46,43,38,.30),
+    0 10px 22px -7px rgba(46,43,38,.20),
+    0 2px 4px -1px rgba(46,43,38,.12),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(46,43,38,.07);
+
+  --elev-3:
+    0 58px 112px -24px rgba(46,43,38,.34),
+    0 20px 40px -10px rgba(46,43,38,.24),
+    0 4px 8px -2px rgba(46,43,38,.14),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(46,43,38,.09);
+
+  --elev-inset:
+    inset 0 2px 3px rgba(46,43,38,.16),
+    inset 0 1px 1px rgba(46,43,38,.10),
+    inset 0 -1px 0 rgba(255,255,255,.75);
+
+  --glow-active:0 0 0 1px var(--state-active-edge), 0 0 20px -8px rgba(11,95,208,.40);
+  --glow-attention:0 0 0 1px var(--state-attention-edge), 0 0 20px -8px rgba(150,89,10,.38);
+  --glow-success:0 0 0 1px var(--state-success-edge), 0 0 20px -8px rgba(8,116,90,.34);
+  --glow-alert:0 0 0 1px var(--state-alert-edge), 0 0 20px -8px rgba(168,30,50,.40);
+  --glow-infra:0 0 0 1px var(--accent-infra-edge), 0 0 20px -8px rgba(74,70,181,.36);
+}

@@ -7,7 +7,8 @@ import { context, fail, isBot, readBody, str } from "@/lib/intake";
 const MIN_FILL_MS = 2500; // a person cannot read and fill the form faster than this
 
 /**
- * "Claim your spot" (kind "claim") and the free Stock Plan (kind "stock-plan").
+ * "Claim your spot" (kind "claim"), the free Stock Plan (kind "stock-plan") and the free bill
+ * check's sign-up while the check is not open yet (kind "bill-check").
  * Bot checks first (honeypot, minimum fill time: a fake success), then Convex, which
  * validates again, saves one row per email and queues the event for eBRAiN.
  * Answers { ok, claim: { id, submission }, planFit } so the success screen's optional
@@ -20,7 +21,8 @@ export async function POST(req: Request) {
   if (!b) return fail("Bad request.");
   if (isBot(b, MIN_FILL_MS)) return Response.json({ ok: true });
 
-  const kind = str(b, "kind", 20) === "stock-plan" ? "stock-plan" : "claim";
+  const k = str(b, "kind", 20);
+  const kind = k === "stock-plan" || k === "bill-check" ? k : "claim";
   const name = str(b, "name", 120);
   const email = str(b, "email", 200).toLowerCase();
   if (!name) return fail(kind === "claim" ? "Add your first name." : "Add your name.");
@@ -45,6 +47,8 @@ export async function POST(req: Request) {
       smsConsent: b.smsConsent === true,
       heardFrom: str(b, "heardFrom", 120) || undefined,
       note: str(b, "note", 1000) || undefined,
+      // sent only when ticked: a Convex deployment without the field rejects the whole claim
+      wantsDemo: b.wantsDemo === true || undefined,
       ...context(req, b),
     });
     return Response.json({ ok: true, claim: { id: res.id, submission: res.submission }, planFit: res.planFit ?? null });

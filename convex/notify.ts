@@ -52,7 +52,7 @@ export const claim = internalAction({
   handler: async (ctx, { id, repeat, kind }) => {
     const r = await ctx.runQuery(internal.notifyData.getRequest, { id });
     if (!r) return null;
-    const what = kind === "stock-plan" ? "Stock Plan request" : "Spot claimed";
+    const what = kind === "stock-plan" ? "Stock Plan request" : kind === "bill-check" ? "Bill check sign-up" : "Spot claimed";
     await ping(`${what}${repeat ? " (again)" : ""}: ${r.name}${r.test ? " [QA]" : ""}`, [
       r.email,
       r.sells && `Sells: ${r.sells}`,
@@ -61,6 +61,7 @@ export const claim = internalAction({
       r.website && `Website: ${r.website}`,
       r.phone && `Phone: ${r.phone}${r.smsConsent ? " (OK to text)" : " (no texts)"}`,
       r.heardFrom && `Heard about us: ${r.heardFrom}`,
+      r.wantsDemo && "Also wants a demo with the founders",
       r.note && `Note: ${r.note}`,
       ...attribution(r),
     ]);

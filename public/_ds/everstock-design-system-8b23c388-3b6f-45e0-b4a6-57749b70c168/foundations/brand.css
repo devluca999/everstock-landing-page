@@ -1,0 +1,44 @@
+/* Brand surfaces: the chrome material rendered as typography, and the
+   persistent identity anchor required on every screen and state. */
+
+/* --- Reflective sheen text -----------------------------------------------
+   The chrome material expressed as type, per Pillar 1. Reserved for the
+   wordmark and for headlines representing a RESOLVED / committed state.
+   Active/glass-state headlines stay flat — that contrast is what keeps the
+   sheen meaningful rather than decorative. */
+:root{
+  --sheen-text:linear-gradient(180deg,#FBFAF8 0%,#F0EFEC 38%,#9A9BA0 68%,#4C4D53 88%,#3A3B41 100%); /* @kind other */
+  --sheen-text-soft:linear-gradient(180deg,#EDECEA 0%,#D8D7D4 46%,#7C7D82 100%); /* @kind other */
+}
+[data-theme="light"]{
+  /* Inverted: near-black fading to warm asphalt grey. */
+  --sheen-text:linear-gradient(180deg,#131215 0%,#232227 36%,#5E5B55 70%,#9C968A 92%,#B3ADA0 100%); /* @kind other */
+  --sheen-text-soft:linear-gradient(180deg,#1C1A17 0%,#3A3833 48%,#7A756B 100%); /* @kind other */
+}
+.es-sheen{background-image:var(--sheen-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.es-sheen-soft{background-image:var(--sheen-text-soft)}
+/* Flat counterpart — the explicit "this is active, not resolved" treatment. */
+.es-flat-title{color:var(--text-primary);background:none;-webkit-text-fill-color:currentColor}
+
+/* --- Wordmark ------------------------------------------------------------ */
+.es-wordmark{font-family:var(--font-ui);font-weight:var(--weight-medium);letter-spacing:.20em;text-transform:uppercase;line-height:1;white-space:nowrap;font-size:var(--text-xs)}
+.es-wordmark-lg{font-size:var(--text-lg);letter-spacing:.16em}
+
+/* --- Persistent identity anchor ------------------------------------------
+   Modeled on the marketing nav: mark + wordmark locked top-left, consolidating
+   into a floating glass pill. Required on every screen, modal and expanded
+   sub-environment — it is an orientation device, not branding garnish. */
+.es-identity{display:inline-flex;align-items:center;gap:9px;color:var(--text-primary);border-bottom:0}
+.es-identity:hover{border-bottom:0}
+.es-identity img{display:block;height:var(--identity-mark,18px);width:auto}
+
+/* Consolidated pill — glass, Z-2, used when the identity floats over content. */
+.es-identity-pill{height:34px;padding:0 14px 0 11px;border-radius:var(--radius-pill);border:1px solid var(--glass-border);background-color:var(--glass-base);background-image:var(--glass-cast);-webkit-backdrop-filter:blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));box-shadow:var(--elev-2)}
+
+/* Anchored — flush in a rail, top bar or modal header. */
+.es-identity-anchored{padding:0}
+
+/* Fixed placement helper for full-bleed environments (hub sub-environments,
+   process frames, anything without a persistent rail). */
+.es-identity-fixed{position:fixed;top:18px;left:20px;z-index:90}
+.es-identity-mark-only .es-wordmark{display:none}

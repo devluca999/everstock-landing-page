@@ -1,0 +1,142 @@
+[
+  {
+    "id": "top",
+    "footer": false,
+    "blocks": [
+      {
+        "p": "Starts in your texts · Grows into Everstock"
+      },
+      {
+        "h": 1,
+        "text": "Send us the bills. We check them."
+      },
+      {
+        "p": "Text stockbot your bills from your phone. It catches what you'd miss."
+      },
+      {
+        "a": "powered by Everstock",
+        "href": "https://tryeverstock.com"
+      },
+      {
+        "a": "Open INV-4471 in Everstock tryeverstock.com",
+        "href": "https://tryeverstock.com"
+      },
+      {
+        "p": "Example thread. The result shown is a sample."
+      }
+    ]
+  },
+  {
+    "id": "loop",
+    "footer": false,
+    "blocks": [
+      {
+        "p": "Example thread · sample bill"
+      },
+      {
+        "p": "Four texts, start to finish"
+      },
+      {
+        "h": 2,
+        "text": "It all happens in the thread."
+      },
+      {
+        "p": "01 Bill in Text a photo or forward the PDF."
+      },
+      {
+        "p": "02 Check back stockbot checks every line against the terms."
+      },
+      {
+        "p": "03 Money found Each overcharge comes with the math."
+      },
+      {
+        "p": "04 Dispute drafted Reply SEND and it goes to the supplier."
+      }
+    ]
+  },
+  {
+    "id": "contrast",
+    "footer": false,
+    "blocks": [
+      {
+        "h": 2,
+        "text": "The same bill, two ways."
+      },
+      {
+        "p": "Watch one sample bill go through each."
+      },
+      {
+        "p": "Without stockbot"
+      },
+      {
+        "p": "A bill sent twice gets paid twice."
+      },
+      {
+        "p": "A fee your terms rule out slips through."
+      },
+      {
+        "p": "If you spot one, you write the email."
+      },
+      {
+        "p": "With stockbot"
+      },
+      {
+        "p": "Duplicates are flagged before you pay."
+      },
+      {
+        "p": "Fees are checked against the terms on the bill."
+      },
+      {
+        "p": "The dispute is drafted for you."
+      }
+    ]
+  },
+  {
+    "id": "free-check",
+    "footer": false,
+    "blocks": [
+      {
+        "p": "The free check"
+      },
+      {
+        "h": 2,
+        "text": "Start with one bill. Send more, catch more."
+      },
+      {
+        "p": "It's all free. Each document you text it opens up a new check."
+      }
+    ]
+  },
+  {
+    "id": "privacy",
+    "footer": false,
+    "blocks": [
+      {
+        "h": 2,
+        "text": "Your bills stay yours."
+      },
+      {
+        "p": "Bills are redacted before any cloud call."
+      },
+      {
+        "p": "Ask and your data is deleted."
+      }
+    ]
+  },
+  {
+    "id": "start",
+    "footer": false,
+    "blocks": [
+      {
+        "p": "Land with stockbot · Expand with Everstock"
+      },
+      {
+        "h": 2,
+        "text": "Setup is one text."
+      },
+      {
+        "p": "No forms and no dashboard. Text stockbot a bill. The first check is free."
+      }
+    ]
+  }
+]

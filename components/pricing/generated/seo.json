@@ -17,7 +17,7 @@
     "footer": false,
     "blocks": [
       {
-        "p": "Not ready for a plan? Start free. Send us the bills. We check them."
+        "p": "Not ready for a plan? Start free. Upload a bill. We check it free."
       }
     ]
   },
@@ -102,7 +102,7 @@
       },
       {
         "a": "How it works",
-        "href": "/#workflows"
+        "href": "/#capabilities"
       },
       {
         "a": "Industries",

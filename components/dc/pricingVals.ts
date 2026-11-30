@@ -18,6 +18,7 @@ export function pricingVals(state: { billing?: Billing; bfaq?: number; prFlip?: 
     prCloseTitle: FOUNDING_CLOSE.title,
     prCloseLine: FOUNDING_CLOSE.line(),
     prFoundingAmount: usd(FOUNDING.monthly),
+    prFoundingMonths: String(FOUNDING.months),
     prFoundingLine: foundingLine(billing),
     prAnim: state.prFlip === undefined ? "none" : `${state.prFlip ? "es-price-a" : "es-price-b"} 280ms cubic-bezier(.2,.8,.25,1)`,
     billMonthly: billing === "monthly" ? "true" : "false",

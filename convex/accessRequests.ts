@@ -23,7 +23,7 @@ function claimEvent(r: Doc<"accessRequests">, n: number) {
     if (val) form[k] = val;
   };
   const stockPlan = r.source === "stock-plan";
-  set("request", stockPlan ? "Free Stock Plan" : "Founding spot");
+  set("request", stockPlan ? "Free Stock Plan" : r.source === "bill-check" ? "Free bill check" : "Founding spot");
   set("sells", r.sells);
   set("team_size", label(CLAIM_TEAM, r.teamSize));
   set("plan", stockPlan ? "Stock Plan" : r.planFit);
@@ -31,6 +31,7 @@ function claimEvent(r: Doc<"accessRequests">, n: number) {
   if (r.phone) set("sms_consent", r.smsConsent ? "yes" : "no");
   set("sms_consent_at", r.smsConsentAt ? new Date(r.smsConsentAt).toISOString() : undefined);
   set("heard_from", r.heardFrom);
+  if (r.wantsDemo) set("wants_demo", "yes");
   set("message", r.note);
   set("page", r.page);
   set("cta", r.cta);
@@ -54,7 +55,7 @@ function claimEvent(r: Doc<"accessRequests">, n: number) {
  */
 export const submit = mutation({
   args: {
-    kind: v.union(v.literal("claim"), v.literal("stock-plan")),
+    kind: v.union(v.literal("claim"), v.literal("stock-plan"), v.literal("bill-check")),
     name: v.string(),
     email: v.string(),
     sells: v.optional(v.string()),
@@ -65,6 +66,7 @@ export const submit = mutation({
     smsConsent: v.optional(v.boolean()),
     heardFrom: v.optional(v.string()),
     note: v.optional(v.string()),
+    wantsDemo: v.optional(v.boolean()),
     ...context,
   },
   returns: v.object({ id: v.id("accessRequests"), submission: v.number(), repeat: v.boolean(), planFit: v.optional(v.string()) }),
@@ -95,6 +97,7 @@ export const submit = mutation({
       smsConsentAt: smsConsent ? now : undefined,
       heardFrom: opt(args.heardFrom, 120),
       note: opt(args.note, 1000),
+      wantsDemo: args.wantsDemo === true ? true : undefined,
       source: args.kind,
       page: opt(args.page, 200),
       cta: opt(args.cta, 60),
@@ -119,6 +122,8 @@ export const submit = mutation({
       // a repeat fills in what is new and never blanks what was there
       const patch: Partial<Doc<"accessRequests">> = { submissions: n, updatedAt: now, test };
       for (const [k, val] of Object.entries(fields)) if (val !== undefined) (patch as Record<string, unknown>)[k] = val;
+      // the bill check asks for no name (the site sends the email's first part): keep the saved one
+      if (args.kind === "bill-check") delete patch.name;
       if (claim && !existing.claimedAt) {
         patch.claimedAt = now;
         firstClaim = true;

@@ -1,0 +1,83 @@
+/* Material duality — glass = active/ephemeral, chrome = resolved/committed.
+   Both are BUILT, never painted: base fill + matte pass + grain + reflective sheen,
+   over a dual-stack shadow. Never a single flat translucent layer. */
+:root{
+  /* --- Grain (two tiers) ---------------------------------------------- */
+  --grain-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); /* @kind other */
+  --grain-tex-fine:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); /* @kind other */
+  --grain-size:160px; /* @kind other */
+  --grain-blend:overlay; /* @kind other */
+  --grain-page:0.030; /* @kind other */ /* Z-0, near-imperceptible */
+  --grain-surface:0.055; /* @kind other */ /* Z-1 */
+  --grain-foreground:0.075; /* @kind other */ /* Z-2 */
+
+  /* --- Matte pass: grounds the surface, kills raw-blur look ------------ */
+  --matte-dark:linear-gradient(180deg,rgba(255,255,255,.035) 0%,rgba(255,255,255,.008) 34%,rgba(0,0,0,.10) 100%); /* @kind other */
+
+  /* --- Reflective sheen: soft directional catch of ambient light ------- */
+  --sheen:linear-gradient(148deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.035) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.018) 92%); /* @kind other */
+
+  /* --- Glass: active / in-motion / ephemeral --------------------------- */
+  --glass-base:rgba(38,41,47,.56); /* @kind other */
+  --glass-cast:linear-gradient(180deg,rgba(122,196,208,.055) 0%,rgba(96,150,190,.020) 55%,rgba(0,0,0,.10) 100%); /* @kind other */
+  --glass-border:rgba(206,222,228,.16); /* @kind other */
+  --glass-border-strong:rgba(206,222,228,.26); /* @kind other */
+  --glass-blur:18px; /* @kind other */
+  --glass-blur-strong:28px; /* @kind other */
+  --glass-saturate:1.35; /* @kind other */
+
+  /* --- Chrome: resolved / committed / executed. Rare by mandate. ------- */
+  --chrome-base:linear-gradient(163deg,#55585F 0%,#8A8F97 9%,#33353A 27%,#6E737B 42%,#2C2E33 58%,#7E838B 74%,#383A40 88%,#62666D 100%); /* @kind color */
+  /* Broad variant for LARGE chrome surfaces — wider, brighter bands so a big slab still reads
+     as metal rather than as a dark panel with stripes. */
+  --chrome-base-broad:linear-gradient(168deg,#787D85 0%,#A7ACB4 10%,#4E5158 30%,#8B9098 48%,#44464C 64%,#959AA2 80%,#53565C 92%,#7C818A 100%); /* @kind color */
+  --chrome-border:rgba(228,234,240,.30); /* @kind other */
+  --chrome-sheen:linear-gradient(148deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 44%,rgba(255,255,255,.10) 100%); /* @kind other */
+  /* Matte pass laid over chrome so content stays legible across the metal's light bands. */
+  --chrome-scrim:linear-gradient(180deg,rgba(12,13,16,.42) 0%,rgba(12,13,16,.56) 100%); /* @kind other */
+  /* Softer pass for LARGE chrome surfaces, where the full scrim would mute the metal entirely. */
+  --chrome-scrim-soft:linear-gradient(180deg,rgba(12,13,16,.30) 0%,rgba(12,13,16,.52) 100%); /* @kind other */
+  --chrome-text:#F2F4F7; /* @kind other */
+
+  /* --- Solid panel: calm/dense review surfaces (Pillar 4) -------------- */
+  --panel-base:var(--gr-850); /* @kind other */
+  --panel-border:var(--line-hairline);
+  --panel-hover:var(--gr-800); /* @kind other */
+
+  /* --- Beam field (Z-0) ------------------------------------------------ */
+  --beam-blue:var(--state-active); /* @kind other */
+  --beam-green:var(--state-success); /* @kind other */
+  --beam-trail:2px; /* @kind other */
+}
+[data-theme="light"]{
+  /* Grain persists in light mode — higher opacity, multiply instead of overlay. */
+  --grain-blend:multiply; /* @kind other */
+  --grain-page:0.040; /* @kind other */
+  --grain-surface:0.070; /* @kind other */
+  --grain-foreground:0.090; /* @kind other */
+
+  --matte-dark:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.25) 40%,rgba(70,66,59,.045) 100%); /* @kind other */
+  --sheen:linear-gradient(148deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.30) 20%,rgba(255,255,255,0) 50%); /* @kind other */
+
+  /* One "elevated surface" material replaces both glass and chrome in light mode.
+     Chrome is never forced onto a light field. */
+  --glass-base:rgba(253,251,246,.80); /* @kind other */
+  --glass-cast:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(70,66,59,.035) 100%); /* @kind other */
+  --glass-border:rgba(70,66,59,.16); /* @kind other */
+  --glass-border-strong:rgba(70,66,59,.26); /* @kind other */
+  --glass-blur:14px; /* @kind other */
+  --glass-blur-strong:20px; /* @kind other */
+  --glass-saturate:1.15; /* @kind other */
+
+  --chrome-base:linear-gradient(163deg,#FDFBF6 0%,#F1ECE1 40%,#FFFFFF 62%,#EDE7DA 100%); /* @kind other */
+  --chrome-base-broad:linear-gradient(168deg,#FFFEFB 0%,#F4F0E6 44%,#FFFFFF 66%,#F0EADD 100%); /* @kind other */
+  --chrome-border:rgba(70,66,59,.24); /* @kind other */
+  --chrome-sheen:linear-gradient(148deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.2) 26%,rgba(255,255,255,0) 52%); /* @kind other */
+  --chrome-scrim:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.30) 100%); /* @kind other */
+  --chrome-scrim-soft:linear-gradient(180deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.50) 100%); /* @kind other */
+  --chrome-text:var(--eg-900); /* @kind other */
+
+  --panel-base:var(--bg-raised); /* @kind other */
+  --panel-border:var(--line-hairline);
+  --panel-hover:var(--eg-100); /* @kind other */
+}

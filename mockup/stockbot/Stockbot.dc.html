@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>stockbot · Send us the bills. We check them.</title>
+<meta name="description" content="stockbot checks supplier bills for overcharges. Upload a bill. We check it free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="_ds/everstock-design-system-8b23c388-3b6f-45e0-b4a6-57749b70c168/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/everstock-design-system-8b23c388-3b6f-45e0-b4a6-57749b70c168/tokens/color.css">
+<link rel="stylesheet" href="_ds/everstock-design-system-8b23c388-3b6f-45e0-b4a6-57749b70c168/styles.css">
+<script src="_ds/everstock-design-system-8b23c388-3b6f-45e0-b4a6-57749b70c168/_ds_bundle.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#FAF7F1;overflow-x:clip;}
+html[data-theme="graphite"],html[data-theme="graphite"] body{background:#16171B;}
+[data-tone="dark"]{--ink:242 241 237;--bg:22 23 27;--hi:255 255 255;--jade:47 196 155;--amber:255 178 36;--crim:234 85 104;--blue:62 139 255;}
+[data-tone="light"]{--ink:22 23 27;--bg:250 247 241;--hi:0 0 0;--jade:8 116 90;--amber:150 89 10;--crim:168 30 50;--blue:11 95 208;}
+*{box-sizing:border-box;}
+:root{--edge:max(20px, env(safe-area-inset-left));}
+@media (min-width:900px){:root{--edge:max(84px,10vw);}}
+body{font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+button,input{font-family:inherit;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:inherit;}
+a,a:hover{border-bottom:0;}
+@keyframes sbTyping{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes sbIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sbStamp{0%{opacity:0;transform:rotate(-8deg) scale(1.6)}60%{opacity:1;transform:rotate(-8deg) scale(.96)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes sbFly{0%{opacity:0;transform:translate(0,0) rotate(-12deg) scale(.7)}12%{opacity:1}100%{opacity:0;transform:translate(360px,-260px) rotate(-24deg) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;}}
+</style>
+</helmet>
+<div data-tone="{{ tone }}" style="position:relative;min-height:100svh;background:rgb(var(--bg));color:rgb(var(--ink));font-family:'Space Grotesk',system-ui,sans-serif;">
+
+<header data-tone="dark" data-screen-label="00 Nav" style="color:rgb(var(--ink));position:sticky;top:0;z-index:20;background-color:rgb(var(--bg) / 0.97);background-image:linear-gradient(rgb(var(--ink) / 0.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink) / 0.05) 1px,transparent 1px);background-size:84px 84px;background-position:0 -16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgb(var(--ink) / 0.08);">
+  <nav style="height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--edge);">
+    <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+      <a href="#top" aria-label="stockbot home" style="display:flex;align-items:center;min-height:44px;font-weight:700;font-size:19px;letter-spacing:-0.02em;white-space:nowrap;color:transparent;background-image:linear-gradient(180deg,#F2F1ED 0%,#F2F1ED 22%,#7F838B 60%,#42454C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">stockbot</a>
+      <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
+        <a href="https://tryeverstock.com" aria-label="Powered by Everstock" style="display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px 0 9px;border:1px solid rgb(var(--ink) / 0.14);border-radius:999px;font-size:12px;color:rgb(var(--ink) / 0.64);white-space:nowrap;" style-hover="border-color:rgb(var(--ink) / 0.32);color:rgb(var(--ink));">powered by <img src="assets/logo-mark-dark.svg" width="22" height="14" alt="" style="display:block;"><span style="font-weight:600;color:rgb(var(--ink));">Everstock</span></a>
+      </sc-if>
+    </div>
+    <div style="display:flex;align-items:center;gap:clamp(12px,1.8vw,24px);">
+      <sc-if value="{{ navWide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:24px;">
+          <a href="#loop" style="font-size:14px;font-weight:500;white-space:nowrap;color:rgb(var(--ink) / 0.72);" style-hover="color:rgb(var(--ink));">How it works</a>
+          <a href="#free-check" style="font-size:14px;font-weight:500;white-space:nowrap;color:rgb(var(--ink) / 0.72);" style-hover="color:rgb(var(--ink));">The free check</a>
+          <a href="https://tryeverstock.com" style="font-size:14px;font-weight:500;white-space:nowrap;color:rgb(var(--ink) / 0.72);display:inline-flex;align-items:center;gap:6px;" style-hover="color:rgb(var(--ink));">See Everstock<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notNavWide }}" hint-placeholder-val="{{ false }}">
+        <a href="https://tryeverstock.com" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;white-space:nowrap;color:rgb(var(--ink) / 0.8);" style-hover="color:rgb(var(--ink));">See Everstock</a>
+      </sc-if>
+      <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ openSignin }}" style="min-height:44px;padding:0 4px;border:0;background:transparent;color:rgb(var(--ink) / 0.8);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;" style-hover="color:rgb(var(--ink));">Sign in</button>
+      </sc-if>
+      <button type="button" onClick="{{ openSignup }}" style="position:relative;height:44px;padding:0 21px;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;background:#FAF7F1;color:#16171B;font-size:14.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:box-shadow 220ms cubic-bezier(.2,.8,.25,1),background-color 220ms;" style-hover="background:#FFFFFF;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5);" style-active="transform:scale(0.985);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Text now<span aria-hidden="true" style="position:absolute;top:-11px;right:-12px;z-index:1;padding:2px 6px;background:#FAF7F1;border:2px solid #08745A;border-radius:3px;color:#08745A;font-family:'Geist Mono',monospace;font-weight:700;font-size:9.5px;line-height:1.2;letter-spacing:0.14em;text-transform:uppercase;transform:rotate(4deg);pointer-events:none;">No setup</span></button>
+    </div>
+  </nav>
+</header>
+
+<section id="top" data-tone="dark" data-screen-label="01 Hero · try it" style="position:relative;overflow:hidden;color:rgb(var(--ink));background-color:rgb(var(--bg));background-image:linear-gradient(rgb(var(--ink) / 0.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink) / 0.05) 1px,transparent 1px);background-size:84px 84px;">
+  <canvas ref="{{ heroCvRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;"></canvas>
+  <div style="position:relative;padding:clamp(20px,4svh,48px) var(--edge) clamp(48px,8svh,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,5vw,96px);align-items:center;">
+    <div style="position:relative;z-index:2;display:grid;justify-items:start;order:{{ copyOrder }};">
+      <p style="margin:0 0 clamp(16px,2.4svh,24px);font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;font-size:12px;color:rgb(var(--ink) / 0.64);">Starts in your texts · <span style="white-space:nowrap;">Grows into Everstock</span></p>
+      <h1 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:clamp(40px,5.6vw,96px);line-height:0.98;letter-spacing:-0.03em;text-wrap:balance;"><span style="color:transparent;background-image:linear-gradient(180deg,#F2F1ED 0%,#F2F1ED 30%,#B4B7BD 72%,#9A9EA6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;">Send us the bills. We check them.</span></h1>
+      <p style="margin:clamp(18px,2.6svh,28px) 0 0;max-width:32ch;font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:rgb(var(--ink) / 0.72);text-wrap:pretty;">Text stockbot your bills from your phone. It catches what you'd miss.</p>
+      <div style="margin-top:clamp(28px,4svh,40px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;">
+        <button type="button" onClick="{{ openSignup }}" style="position:relative;height:56px;padding:0 27px;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;background:#FAF7F1;color:#16171B;font-size:17px;font-weight:600;white-space:nowrap;cursor:pointer;transition:box-shadow 220ms cubic-bezier(.2,.8,.25,1),background-color 220ms;" style-hover="background:#FFFFFF;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5);" style-active="transform:scale(0.985);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Text now<span aria-hidden="true" style="position:absolute;top:-11px;right:-12px;z-index:1;padding:2px 6px;background:#FAF7F1;border:2px solid #08745A;border-radius:3px;color:#08745A;font-family:'Geist Mono',monospace;font-weight:700;font-size:9.5px;line-height:1.2;letter-spacing:0.14em;text-transform:uppercase;transform:rotate(4deg);pointer-events:none;">No setup</span></button>
+        <label for="bill-input" style="height:56px;padding:0 24px;display:inline-flex;align-items:center;gap:9px;border-radius:999px;border:1px solid rgb(var(--ink) / 0.3);font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;" style-hover="border-color:rgb(var(--ink) / 0.7);" style-active="transform:scale(0.985);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>Upload a bill</label>
+      </div>
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;">
+        <span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;letter-spacing:0.04em;color:rgb(var(--ink) / 0.72);">Setup is one text. Your number is your account.</span>
+        <button type="button" onClick="{{ openSignin }}" style="min-height:44px;padding:0;border:0;background:transparent;color:rgb(var(--ink) / 0.72);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgb(var(--ink) / 0.4);" style-hover="color:rgb(var(--ink));">Have an account? Sign in</button>
+      </div>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <a href="https://tryeverstock.com" style="margin-top:8px;display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:12px;color:rgb(var(--ink) / 0.64);">powered by <img src="assets/logo-mark-dark.svg" width="22" height="14" alt="" style="display:block;"><span style="font-weight:600;color:rgb(var(--ink));">Everstock</span></a>
+      </sc-if>
+    </div>
+    <div style="position:relative;z-index:2;justify-self:center;display:grid;justify-items:center;gap:14px;width:100%;">
+      <input id="bill-input" ref="{{ fileRef }}" type="file" accept=".pdf,image/*" onChange="{{ pickFile }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+      <div role="group" aria-label="Try stockbot on an iPhone" ref="{{ heroPhoneRef }}" style="position:relative;z-index:2;flex:none;width:min(100%,340px);height:min(700px,max(480px,calc(100svh - 112px)));padding:10px;border-radius:54px;background:#1C1C1E;box-shadow:inset 0 0 0 1.5px #48484A,inset 0 0 0 3px #0B0B0C,0 2px 4px rgba(22,23,27,0.2),0 50px 90px -40px rgba(22,23,27,0.55),0 18px 36px -18px rgba(22,23,27,0.35);">
+        <span aria-hidden="true" style="position:absolute;left:-2.5px;top:118px;width:3px;height:28px;border-radius:2px 0 0 2px;background:#2C2C2E;"></span>
+        <span aria-hidden="true" style="position:absolute;left:-2.5px;top:166px;width:3px;height:52px;border-radius:2px 0 0 2px;background:#2C2C2E;"></span>
+        <span aria-hidden="true" style="position:absolute;left:-2.5px;top:228px;width:3px;height:52px;border-radius:2px 0 0 2px;background:#2C2C2E;"></span>
+        <span aria-hidden="true" style="position:absolute;right:-2.5px;top:186px;width:3px;height:80px;border-radius:0 2px 2px 0;background:#2C2C2E;"></span>
+        <div style="position:relative;height:100%;border-radius:44px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#000;">
+          <div style="position:relative;flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;">
+            <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em;">9:41</span>
+            <span aria-hidden="true" style="position:absolute;left:50%;top:11px;width:96px;height:28px;transform:translateX(-50%);border-radius:14px;background:#000;"></span>
+            <span aria-hidden="true" style="display:flex;align-items:center;gap:5px;">
+              <span style="display:flex;align-items:flex-end;gap:1.5px;height:11px;"><span style="width:3px;height:4px;border-radius:1px;background:#000;"></span><span style="width:3px;height:6px;border-radius:1px;background:#000;"></span><span style="width:3px;height:8.5px;border-radius:1px;background:#000;"></span><span style="width:3px;height:11px;border-radius:1px;background:#000;"></span></span>
+              <svg width="15" height="11" viewBox="0 0 24 18" fill="#000"><path d="M12 18 8.4 14.1a5.2 5.2 0 0 1 7.2 0L12 18Zm-6-6.4L3.6 9a12 12 0 0 1 16.8 0L18 11.6a8.6 8.6 0 0 0-12 0ZM1.2 6.4 0 5.1C6.6-1.7 17.4-1.7 24 5.1l-1.2 1.3a15.4 15.4 0 0 0-21.6 0Z"></path></svg>
+              <span style="position:relative;width:24px;height:11px;border:1px solid rgba(0,0,0,0.4);border-radius:3.5px;padding:1px;"><span style="display:block;width:80%;height:100%;border-radius:2px;background:#000;"></span></span>
+            </span>
+          </div>
+          <div style="flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 8px 8px;border-bottom:0.5px solid #D1D1D6;background:#F7F7F8;">
+            <svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#0A84FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;"><path d="M10 2 2 10l8 8"></path></svg>
+            <span style="display:grid;justify-items:center;gap:4px;"><span aria-hidden="true" style="width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#E8E4DA;overflow:hidden;"><img data-sbbox="true" alt="" style="display:block;width:31px;height:auto;image-rendering:pixelated;"></span><span style="display:flex;align-items:center;gap:2px;font-size:11.5px;font-weight:500;">stockbot<svg aria-hidden="true" width="6" height="9" viewBox="0 0 6 9" fill="none" stroke="#8E8E93" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1 3.5 3.5L1.5 8"></path></svg></span></span>
+            <span></span>
+          </div>
+          <div ref="{{ threadRef }}" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:12px 12px 10px;">
+            <span style="align-self:center;margin:2px 0 8px;text-align:center;font-size:11px;line-height:1.35;color:#8E8E93;"><span style="font-weight:600;">{{ channel }}</span><br>Today 9:41 AM</span>
+            <sc-if value="{{ i1 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;">Send a bill. The check is free.</div></sc-if>
+            <sc-if value="{{ i2 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:2px;">A PDF or a photo of the paper bill works.</div></sc-if>
+            <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+              <div style="align-self:stretch;margin-top:10px;display:grid;gap:8px;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;">
+                <label for="bill-input" style="min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;gap:8px;background:#0A84FF;color:#FFF;" style-hover="background:#0071E3;" style-active="transform:scale(0.985);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>Choose a bill</label>
+                <button type="button" onClick="{{ useSample }}" style="min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #D1D1D6;background:#FFF;color:#0A84FF;" style-hover="background:#F2F2F7;">Use a sample bill</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:10px;display:flex;align-items:center;gap:10px;padding:10px 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg><span style="display:grid;gap:1px;min-width:0;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ fileName }}</span><span style="font-size:11.5px;opacity:0.8;">{{ fileMeta }}</span></span></div>
+              <sc-if value="{{ dFile }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if>
+            </sc-if>
+            <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">Got it. What number should the results go to?</div>
+              <div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:2px;">That number is your account. No password.</div>
+            </sc-if>
+            <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:13.5px;">{{ phone }}</div><sc-if value="{{ dPhone }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if></sc-if>
+            <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+              <span style="align-self:center;margin:10px 0 2px;font-size:11px;color:#8E8E93;">Today 9:42 AM</span>
+              <div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;display:flex;align-items:center;gap:9px;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="active" pulse="{{ true }}" hint-size="7px,7px"></x-import><span>Checking <span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;">18</span> lines against the terms.</span></div>
+            </sc-if>
+            <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;width:90%;margin-top:4px;border:1px solid #D1D1D6;border-radius:18px;background:#FFF;overflow:hidden;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;">
+                <div style="display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:14px;font-weight:600;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="attention" hint-size="7px,7px"></x-import>Found 2 problems</div>
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 12px;border-top:0.5px solid #E5E5EA;">
+                  <span style="font-size:13px;font-weight:600;">Line 7 math is off</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:13px;color:#96590A;">+$100.00</span>
+                  <span style="grid-column:1 / -1;font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:11px;color:#6C6C70;">24 × $38.50 = $924.00 · billed $1,024.00</span>
+                </div>
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 12px;border-top:0.5px solid #E5E5EA;">
+                  <span style="font-size:13px;font-weight:600;">Fuel surcharge on a freight-included order</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:13px;color:#96590A;">+$45.00</span>
+                </div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-top:0.5px solid #E5E5EA;background:#FAF7F1;">
+                  <span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5A564E;">Overcharged</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:16px;font-weight:600;">$145.00</span>
+                </div>
+              </div><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:4px;">Draft a dispute?</div></sc-if>
+            <sc-if value="{{ sNo }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">Not now</div><sc-if value="{{ dNo }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">Saved. Send the next bill any time.</div></sc-if>
+            <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">Yes</div><sc-if value="{{ dYes }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if></sc-if>
+            <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;width:90%;margin-top:8px;border:1px solid #D1D1D6;border-radius:18px;background:#FFF;overflow:hidden;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;">
+                <div style="display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:14px;font-weight:600;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import>Dispute drafted</div>
+                <div style="display:grid;gap:6px;padding:10px 12px;border-top:0.5px solid #E5E5EA;">
+                  <span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:10.5px;color:#6C6C70;">To: Meridian Supply billing · Re: INV-4471</span>
+                  <span style="font-size:13px;line-height:1.45;color:#1C1C1E;">Two corrections on INV-4471. Line 7 totals $924.00 at the quoted price. The fuel surcharge does not apply to a freight-included order. Please send a credit for $145.00.</span>
+                </div>
+              </div><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:4px;">Reply SEND to email it from your address.</div></sc-if>
+            <sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">SEND</div><sc-if value="{{ dSend }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if></sc-if>
+            <sc-if value="{{ s9 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;display:flex;align-items:center;gap:9px;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import><span>Sent to Meridian Supply. Watching for the reply.</span></div><a href="https://tryeverstock.com" style="align-self:flex-start;width:78%;margin-top:4px;display:grid;border-radius:18px;overflow:hidden;background:#E9E9EB;color:#000;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;" style-hover="background:#E0E0E4;color:#000;"><span aria-hidden="true" style="height:64px;display:grid;place-items:center;background:#16171B;"><img src="assets/logo-mark-dark.svg" width="45" height="28" alt=""></span><span style="display:grid;gap:1px;padding:8px 12px 10px;"><span style="font-size:13px;font-weight:600;">Open INV-4471 in Everstock</span><span style="font-size:11.5px;color:#6C6C70;">tryeverstock.com</span></span></a></sc-if>
+            {{ typing }}
+          </div>
+          <div style="flex:none;border-top:0.5px solid #E5E5EA;padding:8px 10px 4px;background:#FFF;">
+            <sc-if value="{{ cAttach }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="bill-input" aria-label="Attach a bill" style="flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#E9E9EB;cursor:pointer;" style-hover="background:#DCDCE0;"><svg width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="#3C3C43" stroke-width="1.6" stroke-linecap="round"><path d="M6 1v10M1 6h10"></path></svg></label>
+                <label for="bill-input" style="flex:1;min-width:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;border:1px solid #D1D1D6;border-radius:20px;font-size:14px;color:#B0B0B5;cursor:pointer;">Text Message<svg aria-hidden="true" width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="#B0B0B5" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="1" width="4" height="8" rx="2"></rect><path d="M1 7a4 4 0 0 0 8 0M5 11v2"></path></svg></label>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cPhone }}" hint-placeholder-val="{{ false }}">
+              <form onSubmit="{{ submitPhone }}" style="display:flex;align-items:center;gap:8px;">
+                <input ref="{{ phoneRef }}" type="tel" inputmode="tel" autocomplete="tel" aria-label="Your phone number" placeholder="Your mobile number" value="{{ phoneDraft }}" onChange="{{ setPhone }}" style="flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid #0A84FF;border-radius:22px;background:#FFF;color:#000;font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:16px;outline:none;box-shadow:0 0 0 3px rgba(10,132,255,0.15);">
+                <button type="submit" aria-label="Send number" disabled="{{ phoneBad }}" style="flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#0A84FF;cursor:pointer;opacity:{{ sendOp }};transition:opacity 140ms;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></button>
+              </form>
+            </sc-if>
+            <sc-if value="{{ cWait }}" hint-placeholder-val="{{ false }}"><div style="height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8E8E93;">stockbot is checking</div></sc-if>
+            <sc-if value="{{ cDispute }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" onClick="{{ sayYes }}" style="min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;border:0;background:#0A84FF;color:#FFF;" style-hover="background:#0071E3;">Yes</button>
+                <button type="button" onClick="{{ sayNo }}" style="min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #D1D1D6;background:#FFF;color:#0A84FF;" style-hover="background:#F2F2F7;">Not now</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cSend }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ saySend }}" style="min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;width:100%;border:0;background:#0A84FF;color:#FFF;" style-hover="background:#0071E3;">SEND</button></sc-if>
+            <sc-if value="{{ cDone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ reset }}" style="min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;width:100%;border:1px solid #D1D1D6;background:#FFF;color:#0A84FF;" style-hover="background:#F2F2F7;">Check another bill</button></sc-if>
+          </div>
+          <div aria-hidden="true" style="flex:none;height:22px;display:grid;place-items:center;background:#FFF;"><span style="width:120px;height:5px;border-radius:3px;background:#000;"></span></div>
+        </div>
+      </div>
+      <p style="margin:0;font-size:12px;color:rgb(var(--ink) / 0.6);text-align:center;">Design draft. The result shown is a sample.</p>
+    </div>
+  </div>
+</section>
+
+<section id="loop" data-screen-label="02 How it works" style="position:relative;border-top:1px solid rgb(var(--ink) / 0.08);">
+  <div style="padding:clamp(72px,10svh,112px) var(--edge);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(40px,6vw,96px);align-items:center;">
+    <div style="justify-self:center;display:grid;justify-items:center;gap:12px;width:100%;">
+      <div role="group" aria-label="Example thread with stockbot, playing on its own" style="position:relative;z-index:2;flex:none;width:min(100%,300px);height:580px;padding:10px;border-radius:54px;background:#1C1C1E;box-shadow:inset 0 0 0 1.5px #48484A,inset 0 0 0 3px #0B0B0C,0 2px 4px rgba(22,23,27,0.2),0 50px 90px -40px rgba(22,23,27,0.55),0 18px 36px -18px rgba(22,23,27,0.35);">
+        <span aria-hidden="true" style="position:absolute;left:-2.5px;top:118px;width:3px;height:28px;border-radius:2px 0 0 2px;background:#2C2C2E;"></span>
+        <span aria-hidden="true" style="position:absolute;left:-2.5px;top:166px;width:3px;height:52px;border-radius:2px 0 0 2px;background:#2C2C2E;"></span>
+        <span aria-hidden="true" style="position:absolute;left:-2.5px;top:228px;width:3px;height:52px;border-radius:2px 0 0 2px;background:#2C2C2E;"></span>
+        <span aria-hidden="true" style="position:absolute;right:-2.5px;top:186px;width:3px;height:80px;border-radius:0 2px 2px 0;background:#2C2C2E;"></span>
+        <div style="position:relative;height:100%;border-radius:44px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#000;">
+          <div style="position:relative;flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;">
+            <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em;">9:41</span>
+            <span aria-hidden="true" style="position:absolute;left:50%;top:11px;width:96px;height:28px;transform:translateX(-50%);border-radius:14px;background:#000;"></span>
+            <span aria-hidden="true" style="display:flex;align-items:center;gap:5px;">
+              <span style="display:flex;align-items:flex-end;gap:1.5px;height:11px;"><span style="width:3px;height:4px;border-radius:1px;background:#000;"></span><span style="width:3px;height:6px;border-radius:1px;background:#000;"></span><span style="width:3px;height:8.5px;border-radius:1px;background:#000;"></span><span style="width:3px;height:11px;border-radius:1px;background:#000;"></span></span>
+              <svg width="15" height="11" viewBox="0 0 24 18" fill="#000"><path d="M12 18 8.4 14.1a5.2 5.2 0 0 1 7.2 0L12 18Zm-6-6.4L3.6 9a12 12 0 0 1 16.8 0L18 11.6a8.6 8.6 0 0 0-12 0ZM1.2 6.4 0 5.1C6.6-1.7 17.4-1.7 24 5.1l-1.2 1.3a15.4 15.4 0 0 0-21.6 0Z"></path></svg>
+              <span style="position:relative;width:24px;height:11px;border:1px solid rgba(0,0,0,0.4);border-radius:3.5px;padding:1px;"><span style="display:block;width:80%;height:100%;border-radius:2px;background:#000;"></span></span>
+            </span>
+          </div>
+          <div style="flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 8px 8px;border-bottom:0.5px solid #D1D1D6;background:#F7F7F8;">
+            <svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#0A84FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;"><path d="M10 2 2 10l8 8"></path></svg>
+            <span style="display:grid;justify-items:center;gap:4px;"><span aria-hidden="true" style="width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#E8E4DA;overflow:hidden;"><img data-sbbox="true" alt="" style="display:block;width:31px;height:auto;image-rendering:pixelated;"></span><span style="display:flex;align-items:center;gap:2px;font-size:11.5px;font-weight:500;">stockbot<svg aria-hidden="true" width="6" height="9" viewBox="0 0 6 9" fill="none" stroke="#8E8E93" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1 3.5 3.5L1.5 8"></path></svg></span></span>
+            <span></span>
+          </div>
+          <div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:12px 12px 10px;">
+            <span style="align-self:center;margin:2px 0 8px;text-align:center;font-size:11px;line-height:1.35;color:#8E8E93;"><span style="font-weight:600;">{{ channel }}</span><br>Today 9:38 AM</span>
+            <sc-if value="{{ a0 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;display:flex;align-items:center;gap:10px;padding:10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12.5px;">INV-4471.pdf</span></div><sc-if value="{{ ad0 }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if></sc-if>
+            <sc-if value="{{ a1 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;display:flex;align-items:center;gap:9px;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="active" pulse="{{ true }}" hint-size="7px,7px"></x-import><span>Checking <span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;">18</span> lines.</span></div></sc-if>
+            <sc-if value="{{ a2 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:4px;display:flex;align-items:center;gap:9px;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="attention" hint-size="7px,7px"></x-import><span>Found 2 problems. <span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;color:#96590A;">$145.00</span> over. Draft a dispute?</span></div><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">Yes</div><sc-if value="{{ ad2 }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Delivered</span></sc-if></sc-if>
+            <sc-if value="{{ a3 }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:18px;background:#E9E9EB;color:#000;font-size:14px;line-height:1.35;text-wrap:pretty;transform-origin:0 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;display:flex;align-items:center;gap:9px;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import><span>Dispute drafted. Reply SEND to email it.</span></div><div style="align-self:flex-end;max-width:78%;padding:8px 13px;border-radius:18px;background:#0A84FF;color:#FFF;font-size:14px;line-height:1.35;transform-origin:100% 100%;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;margin-top:8px;">SEND</div><sc-if value="{{ ad3 }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;margin:2px 4px 0 0;font-size:11px;font-weight:500;color:#8E8E93;">Sent</span></sc-if></sc-if>
+            {{ autoTyping }}
+          </div>
+          <div style="flex:none;border-top:0.5px solid #E5E5EA;padding:8px 10px 4px;background:#FFF;display:flex;align-items:center;gap:8px;">
+            <span aria-hidden="true" style="flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#E9E9EB;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#3C3C43" stroke-width="1.6" stroke-linecap="round"><path d="M6 1v10M1 6h10"></path></svg></span>
+            <span style="flex:1;min-width:0;height:34px;display:flex;align-items:center;padding:0 14px;border:1px solid #D1D1D6;border-radius:17px;font-size:13px;color:#B0B0B5;">Text Message</span>
+          </div>
+          <div aria-hidden="true" style="flex:none;height:22px;display:grid;place-items:center;background:#FFF;"><span style="width:120px;height:5px;border-radius:3px;background:#000;"></span></div>
+        </div>
+      </div>
+      <p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.56);">Example thread · sample bill</p>
+    </div>
+    <div style="display:grid;gap:clamp(24px,3svh,36px);order:{{ loopTextOrder }};">
+      <div style="display:grid;gap:14px;">
+        <p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.6);">Four texts, start to finish</p>
+        <h2 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-0.022em;text-wrap:balance;max-width:16ch;">It all happens in the thread.</h2>
+      </div>
+      <ol style="margin:0;padding:0;list-style:none;display:grid;">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:16px 0;border-top:1px solid rgb(var(--ink) / {{ lb0 }});opacity:{{ lo0 }};transition:opacity 320ms cubic-bezier(.2,.8,.25,1),border-color 320ms;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;color:rgb(var(--ink) / 0.56);padding-top:4px;">01</span><span style="display:grid;gap:6px;"><span style="font-size:18px;font-weight:600;">Bill in</span><span style="font-size:15px;line-height:1.45;color:rgb(var(--ink) / 0.72);">Text a photo or forward the PDF.</span></span></li>
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:16px 0;border-top:1px solid rgb(var(--ink) / {{ lb1 }});opacity:{{ lo1 }};transition:opacity 320ms cubic-bezier(.2,.8,.25,1),border-color 320ms;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;color:rgb(var(--ink) / 0.56);padding-top:4px;">02</span><span style="display:grid;gap:6px;"><span style="font-size:18px;font-weight:600;">Check back</span><span style="font-size:15px;line-height:1.45;color:rgb(var(--ink) / 0.72);">stockbot checks every line against the terms.</span></span></li>
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:16px 0;border-top:1px solid rgb(var(--ink) / {{ lb2 }});opacity:{{ lo2 }};transition:opacity 320ms cubic-bezier(.2,.8,.25,1),border-color 320ms;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;color:rgb(var(--ink) / 0.56);padding-top:4px;">03</span><span style="display:grid;gap:6px;"><span style="font-size:18px;font-weight:600;">Money found</span><span style="font-size:15px;line-height:1.45;color:rgb(var(--ink) / 0.72);">Each overcharge comes with the math.</span></span></li>
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:16px 0;border-top:1px solid rgb(var(--ink) / {{ lb3 }});opacity:{{ lo3 }};transition:opacity 320ms cubic-bezier(.2,.8,.25,1),border-color 320ms;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;color:rgb(var(--ink) / 0.56);padding-top:4px;">04</span><span style="display:grid;gap:6px;"><span style="font-size:18px;font-weight:600;">Dispute drafted</span><span style="font-size:15px;line-height:1.45;color:rgb(var(--ink) / 0.72);">Reply SEND and it goes to the supplier.</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="contrast" data-screen-label="03 Without / with" style="position:relative;border-top:1px solid rgb(var(--ink) / 0.08);background-color:rgb(var(--bg));background-image:linear-gradient(rgb(var(--ink) / 0.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink) / 0.05) 1px,transparent 1px);background-size:84px 84px;">
+  <div style="padding:clamp(88px,12svh,128px) var(--edge);display:grid;gap:clamp(36px,5svh,56px);">
+    <div style="display:grid;gap:14px;">
+      <h2 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-0.022em;text-wrap:balance;max-width:18ch;">The same bill, two ways.</h2>
+      <p style="margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:rgb(var(--ink) / 0.72);text-wrap:pretty;max-width:44ch;">Watch one sample bill go through each.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;">
+      <div style="padding:clamp(20px,2.6vw,32px);border:1px solid rgb(var(--ink) / 0.10);border-radius:12px;background:rgb(var(--bg));display:grid;gap:20px;align-content:start;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.6);">Without stockbot</p><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.5);">{{ woStatus }}</span></div>
+        <div style="position:relative;display:grid;gap:12px;padding:18px;border-radius:4px;background:#FFFDF9;color:#1A1B1F;border:1px solid rgb(22 23 27 / 0.12);box-shadow:0 1px 2px rgba(22,23,27,0.08),0 24px 40px -24px rgba(22,23,27,0.4);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;font-weight:600;">INV-4471</span><span style="font-size:12px;color:#5A564E;">Meridian Supply</span></div>
+          <div style="display:grid;gap:2px;"><sc-for list="{{ woRows }}" as="r" hint-placeholder-count="5">
+            <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:34px;padding:6px 10px;border-radius:4px;background:{{ r.bg }};transition:background-color 260ms;">
+              <sc-if value="{{ r.isBar }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display:block;height:7px;width:{{ r.w }};border-radius:2px;background:rgb(22 23 27 / 0.14);"></span><span aria-hidden="true" style="display:block;height:7px;width:44px;border-radius:2px;background:rgb(22 23 27 / 0.14);"></span></sc-if>
+              <sc-if value="{{ r.isLine }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#1A1B1F;">{{ r.label }}</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:13px;color:{{ r.amtC }};text-decoration:{{ r.strike }};">{{ r.amt }}</span></sc-if>
+              <sc-if value="{{ r.flag }}" hint-placeholder-val="{{ false }}"><span style="grid-column:1 / -1;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#96590A;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="attention" hint-size="7px,7px"></x-import>{{ r.flagText }}</span></sc-if>
+            </div>
+          </sc-for></div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 10px;border-top:1px solid rgb(22 23 27 / 0.12);"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5A564E;">Overcharges caught</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:15px;font-weight:600;color:#A81E32;opacity:{{ woNoneOp }};transition:opacity 320ms;">None</span>
+            <sc-if value="{{ woStamp }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:14px;top:-26px;padding:4px 10px;border:2px solid #A81E32;border-radius:3px;color:#A81E32;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;font-size:12px;letter-spacing:0.14em;background:rgb(255 253 249 / 0.9);animation:sbStamp 420ms cubic-bezier(.2,.8,.25,1) both;">Paid as printed</span></sc-if></div>
+        </div>
+        <ul style="margin:0;padding:0;list-style:none;display:grid;">
+                    <li style="padding:12px 0;border-top:1px solid rgb(var(--ink) / 0.08);font-size:16px;line-height:1.45;color:rgb(var(--ink) / 0.72);">A bill sent twice gets paid twice.</li>
+          <li style="padding:12px 0;border-top:1px solid rgb(var(--ink) / 0.08);font-size:16px;line-height:1.45;color:rgb(var(--ink) / 0.72);">A fee your terms rule out slips through.</li>
+          <li style="padding:12px 0;border-top:1px solid rgb(var(--ink) / 0.08);border-bottom:1px solid rgb(var(--ink) / 0.08);font-size:16px;line-height:1.45;color:rgb(var(--ink) / 0.72);">If you spot one, you write the email.</li>
+        </ul>
+      </div>
+      <div style="padding:clamp(20px,2.6vw,32px);border:1px solid rgb(var(--jade) / 0.45);border-radius:12px;background:rgb(var(--bg));box-shadow:0 30px 60px -36px rgba(0,0,0,0.5),inset 0 1px 0 rgb(var(--hi) / 0.06);display:grid;gap:20px;align-content:start;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--jade));">With stockbot</p><span style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.6);"><sc-if value="{{ wiDot_idle }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="idle" hint-size="7px,7px"></x-import></sc-if><sc-if value="{{ wiDot_active }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="active" pulse="{{ true }}" hint-size="7px,7px"></x-import></sc-if><sc-if value="{{ wiDot_success }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import></sc-if>{{ wiStatus }}</span></div>
+        <div style="position:relative;display:grid;gap:12px;padding:18px;border-radius:4px;background:#FFFDF9;color:#1A1B1F;border:1px solid rgb(22 23 27 / 0.12);box-shadow:0 1px 2px rgba(22,23,27,0.08),0 24px 40px -24px rgba(22,23,27,0.4);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;font-weight:600;">INV-4471</span><span style="font-size:12px;color:#5A564E;">Meridian Supply</span></div>
+          <div style="display:grid;gap:2px;"><sc-for list="{{ wiRows }}" as="r" hint-placeholder-count="5">
+            <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:34px;padding:6px 10px;border-radius:4px;background:{{ r.bg }};transition:background-color 260ms;">
+              <sc-if value="{{ r.isBar }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display:block;height:7px;width:{{ r.w }};border-radius:2px;background:rgb(22 23 27 / 0.14);"></span><span aria-hidden="true" style="display:block;height:7px;width:44px;border-radius:2px;background:rgb(22 23 27 / 0.14);"></span></sc-if>
+              <sc-if value="{{ r.isLine }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#1A1B1F;">{{ r.label }}</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:13px;color:{{ r.amtC }};text-decoration:{{ r.strike }};">{{ r.amt }}</span></sc-if>
+              <sc-if value="{{ r.flag }}" hint-placeholder-val="{{ false }}"><span style="grid-column:1 / -1;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#96590A;animation:sbIn 360ms cubic-bezier(.2,.8,.25,1) both;"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="attention" hint-size="7px,7px"></x-import>{{ r.flagText }}</span></sc-if>
+            </div>
+          </sc-for></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 10px;border-top:1px solid rgb(22 23 27 / 0.12);"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5A564E;">Credit asked</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:15px;font-weight:600;color:#08745A;opacity:{{ wiCreditOp }};transition:opacity 320ms;">$145.00</span></div>
+        </div>
+        <ul style="margin:0;padding:0;list-style:none;display:grid;">
+                    <li style="padding:12px 0;border-top:1px solid rgb(var(--ink) / 0.08);font-size:16px;line-height:1.45;">Duplicates are flagged before you pay.</li>
+          <li style="padding:12px 0;border-top:1px solid rgb(var(--ink) / 0.08);font-size:16px;line-height:1.45;">Fees are checked against the terms on the bill.</li>
+          <li style="padding:12px 0;border-top:1px solid rgb(var(--ink) / 0.08);border-bottom:1px solid rgb(var(--ink) / 0.08);font-size:16px;line-height:1.45;">The dispute is drafted for you.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="free-check" data-screen-label="04 The free check" style="position:relative;border-top:1px solid rgb(var(--ink) / 0.08);">
+  <div style="padding:clamp(88px,12svh,128px) var(--edge);display:grid;gap:clamp(36px,5svh,56px);">
+    <div style="display:grid;gap:16px;">
+      <p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.6);">The free check</p>
+      <h2 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-0.022em;text-wrap:balance;max-width:20ch;">Start with one bill. Send more, catch more.</h2>
+      <p style="margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:rgb(var(--ink) / 0.72);text-wrap:pretty;max-width:46ch;">It's all free. Each document you text it opens up a new check.</p>
+    </div>
+    <ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;">
+      <sc-for list="{{ ladder }}" as="c" hint-placeholder-count="4">
+        <li style="position:relative;padding:24px;border:1px solid {{ c.border }};border-radius:10px;background:rgb(var(--bg));display:grid;gap:14px;align-content:start;opacity:{{ c.op }};transform:{{ c.tf }};box-shadow:{{ c.shadow }};transition:opacity 360ms cubic-bezier(.2,.8,.25,1),transform 360ms cubic-bezier(.2,.8,.25,1),border-color 360ms,box-shadow 360ms;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span style="display:flex;align-items:center;gap:10px;"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import></sc-if><sc-if value="{{ c.off }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="idle" hint-size="7px,7px"></x-import></sc-if><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;color:rgb(var(--ink) / 0.56);">{{ c.n }}</span></span>
+            <span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.56);">{{ c.tag }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span aria-hidden="true" style="display:flex;">
+              <sc-for list="{{ c.docs }}" as="d" hint-placeholder-count="1"><span style="width:22px;height:28px;margin-right:-8px;border-radius:2px;background:#FFFDF9;border:1px solid rgb(22 23 27 / 0.22);box-shadow:0 4px 8px -4px rgba(22,23,27,0.4);"></span></sc-for>
+            </span>
+            <p style="margin:0 0 0 12px;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:21px;letter-spacing:-0.015em;">{{ c.title }}</p>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.45;color:rgb(var(--ink) / 0.76);">{{ c.body }}</p>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+</section>
+
+<section id="privacy" data-screen-label="05 Privacy" style="border-top:1px solid rgb(var(--ink) / 0.08);background-color:rgb(var(--bg));background-image:linear-gradient(rgb(var(--ink) / 0.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink) / 0.05) 1px,transparent 1px);background-size:84px 84px;">
+  <div style="padding:clamp(64px,9svh,96px) var(--edge);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 64px;align-items:center;">
+    <div style="display:grid;gap:14px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+        <h2 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.015em;">Your bills stay yours.</h2>
+      </div>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:rgb(var(--ink) / 0.72);max-width:40ch;">Bills are redacted before any cloud call.</p>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:rgb(var(--ink) / 0.72);max-width:40ch;">Ask and your data is deleted.</p>
+    </div>
+    <div aria-label="A bill being redacted before it leaves" style="display:grid;gap:10px;padding:18px;border-radius:4px;background:#FFFDF9;color:#1A1B1F;border:1px solid rgb(22 23 27 / 0.12);box-shadow:0 1px 2px rgba(22,23,27,0.08),0 24px 40px -24px rgba(22,23,27,0.4);max-width:440px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:12px;font-weight:600;">INV-4471</span><span style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;font-size:10px;color:#5A564E;"><sc-if value="{{ pvDot_idle }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="idle" hint-size="7px,7px"></x-import></sc-if><sc-if value="{{ pvDot_active }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="active" pulse="{{ true }}" hint-size="7px,7px"></x-import></sc-if><sc-if value="{{ pvDot_success }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import></sc-if>{{ pvStatus }}</span></div>
+      <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:13px;">
+        <span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;font-size:10px;color:#5A564E;">Bill to</span><span style="position:relative;justify-self:start;">Your business name<span aria-hidden="true" style="position:absolute;inset:-2px -4px;background:#16171B;border-radius:2px;transform-origin:0 50%;transform:{{ pvS }};transition:transform 420ms cubic-bezier(.65,0,.35,1);"></span></span>
+        <span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;font-size:10px;color:#5A564E;">Account</span><span style="position:relative;justify-self:start;">Your account number<span aria-hidden="true" style="position:absolute;inset:-2px -4px;background:#16171B;border-radius:2px;transform-origin:0 50%;transform:{{ pvS }};transition:transform 420ms cubic-bezier(.65,0,.35,1) 120ms;"></span></span>
+        <span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;font-size:10px;color:#5A564E;">Line 7</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;">24 × $38.50</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" data-screen-label="06 Text now" style="position:relative;overflow:hidden;border-top:1px solid rgb(var(--ink) / 0.08);">
+  <canvas ref="{{ ctaCvRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;"></canvas>
+  <div style="position:relative;z-index:1;padding:clamp(88px,12svh,128px) var(--edge);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(40px,6vw,96px);align-items:end;">
+    <div style="display:grid;justify-items:start;gap:20px;">
+      <p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.6);">Land with stockbot · Expand with Everstock</p>
+      <h2 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-0.025em;text-wrap:balance;max-width:14ch;">Setup is one text.</h2>
+      <p style="margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:rgb(var(--ink) / 0.72);text-wrap:pretty;max-width:40ch;">No forms and no dashboard. Text stockbot a bill. The first check is free.</p>
+    </div>
+    <div style="display:grid;justify-items:start;gap:14px;">
+      <span ref="{{ ctaBtnRef }}" style="display:inline-flex;border-radius:999px;"><button type="button" onClick="{{ openSignup }}" style="position:relative;height:58px;padding:0 28px;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;background:#16171B;color:#FAF7F1;font-size:17px;font-weight:600;white-space:nowrap;cursor:pointer;transition:box-shadow 220ms cubic-bezier(.2,.8,.25,1),background-color 220ms;" style-hover="background:#000000;box-shadow:0 10px 22px -10px rgba(0,0,0,0.5);" style-active="transform:scale(0.985);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Text now<span aria-hidden="true" style="position:absolute;top:-11px;right:-12px;z-index:1;padding:2px 6px;background:#FAF7F1;border:2px solid #08745A;border-radius:3px;color:#08745A;font-family:'Geist Mono',monospace;font-weight:700;font-size:9.5px;line-height:1.2;letter-spacing:0.14em;text-transform:uppercase;transform:rotate(4deg);pointer-events:none;">No setup</span></button></span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;">
+        <button type="button" onClick="{{ startFromCta }}" style="min-height:44px;padding:0;border:0;background:transparent;color:rgb(var(--ink));font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgb(var(--ink) / 0.5);" style-hover="text-decoration-color:rgb(var(--ink));">Or upload a bill</button>
+        <button type="button" onClick="{{ openSignin }}" style="min-height:44px;padding:0;border:0;background:transparent;color:rgb(var(--ink) / 0.72);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgb(var(--ink) / 0.4);" style-hover="color:rgb(var(--ink));">Have an account? Sign in</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="07 Footer" style="border-top:1px solid rgb(var(--ink) / 0.08);">
+  <div style="padding:32px var(--edge) calc(32px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;">
+      <span style="font-weight:700;font-size:17px;letter-spacing:-0.02em;">stockbot</span>
+      <a href="https://tryeverstock.com" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:rgb(var(--ink) / 0.64);" style-hover="color:rgb(var(--ink));">powered by <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><img src="assets/logo-mark-light.svg" width="29" height="18" alt="" style="display:block;"></sc-if><sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><img src="assets/logo-mark-dark.svg" width="29" height="18" alt="" style="display:block;"></sc-if><span style="font-weight:600;color:rgb(var(--ink));">Everstock</span></a>
+    </div>
+    <a href="https://tryeverstock.com" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgb(var(--ink) / 0.5);" style-hover="text-decoration-color:rgb(var(--ink));">See Everstock</a>
+  </div>
+</footer>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div data-tone="dark" role="dialog" aria-modal="true" aria-label="{{ mTitle }}" onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(10,11,13,0.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:sbIn 220ms cubic-bezier(.2,.8,.25,1) both;">
+    <div onClick="{{ stop }}" style="position:relative;width:min(100%,440px);display:grid;gap:18px;padding:clamp(24px,4vw,36px);border-radius:12px;border:1px solid rgb(var(--ink) / 0.14);background-color:rgb(var(--bg));background-image:linear-gradient(rgb(var(--ink) / 0.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink) / 0.05) 1px,transparent 1px);background-size:84px 84px;color:rgb(var(--ink));box-shadow:0 60px 120px -40px rgba(0,0,0,0.8),0 20px 40px -20px rgba(0,0,0,0.6),inset 0 1px 0 rgb(var(--hi) / 0.08);">
+      <button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:rgb(var(--ink) / 0.7);cursor:pointer;" style-hover="color:rgb(var(--ink));"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      <p style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgb(var(--ink) / 0.6);">{{ mKicker }}</p>
+      <h2 style="margin:0;font-family:'General Sans','Space Grotesk',sans-serif;font-weight:600;font-size:32px;line-height:1.05;letter-spacing:-0.022em;">{{ mTitle }}</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:rgb(var(--ink) / 0.72);">{{ mBody }}</p>
+      <sc-if value="{{ mForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ mSubmit }}" style="display:grid;gap:12px;">
+          <input ref="{{ mPhoneRef }}" type="tel" inputmode="tel" autocomplete="tel" aria-label="Your phone number" placeholder="Your mobile number" value="{{ mPhone }}" onChange="{{ mSetPhone }}" style="height:56px;padding:0 18px;border:1px solid rgb(var(--ink) / 0.24);border-radius:999px;background:rgb(var(--bg));color:rgb(var(--ink));font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:17px;outline:none;" style-focus="border-color:rgb(var(--blue));box-shadow:0 0 0 3px rgb(var(--blue) / 0.25);">
+          <button type="submit" disabled="{{ mBad }}" style="height:56px;border:0;border-radius:999px;background:#FAF7F1;color:#16171B;font-size:17px;font-weight:600;cursor:pointer;opacity:{{ mOp }};transition:opacity 160ms;" style-active="transform:scale(0.985);">{{ mCta }}</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ mDone }}" hint-placeholder-val="{{ false }}">
+        <div style="position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 18px;border-radius:999px;border:1px solid rgb(var(--jade) / 0.5);">
+          <x-import component-from-global-scope="EverstockDesignSystem_8b23c3.StatusDot" state="success" hint-size="7px,7px"></x-import><span style="font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums lining-nums;font-size:15px;">{{ mPhone }}</span>
+          <img data-sbplane="true" alt="" aria-hidden="true" style="position:absolute;right:24px;top:6px;width:72px;height:44px;image-rendering:pixelated;pointer-events:none;animation:sbFly 1400ms cubic-bezier(.4,0,.2,1) both;">
+        </div>
+      </sc-if>
+      <sc-if value="{{ mIsSignup }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ openSignin }}" style="justify-self:start;min-height:44px;padding:0;border:0;background:transparent;color:rgb(var(--ink) / 0.72);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgb(var(--ink) / 0.4);" style-hover="color:rgb(var(--ink));">Have an account? Sign in</button>
+      </sc-if>
+      <sc-if value="{{ mIsSignin }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ openSignup }}" style="justify-self:start;min-height:44px;padding:0;border:0;background:transparent;color:rgb(var(--ink) / 0.72);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgb(var(--ink) / 0.4);" style-hover="color:rgb(var(--ink));">New here? Text now</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;graphite&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'graphite'&quot;},&quot;channel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;iMessage&quot;,&quot;WhatsApp&quot;,&quot;Telegram&quot;,&quot;SMS&quot;],&quot;default&quot;:&quot;iMessage&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Thread&quot;},&quot;speed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:2,&quot;step&quot;:0.25,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Thread&quot;},&quot;planes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { wide: true, navWide: true, stacked: false, narrow: false, step: 0, intro: 0, fileName: '', fileMeta: '', phone: '', phoneDraft: '', typing: false, no: false, mode: 'attach', skipAsk: false, beat: 0, boxSrc: '', planeSrc: '', modal: null, mPhone: '', mSent: false, reduced: false };
+  threadRef = React.createRef(); phoneRef = React.createRef(); fileRef = React.createRef(); mPhoneRef = React.createRef();
+  heroCvRef = React.createRef(); ctaCvRef = React.createRef(); heroPhoneRef = React.createRef(); ctaBtnRef = React.createRef();
+  timers = [];
+  B8 = (() => {
+    let b = [[0, 2], [3, 1]];
+    for (let n = 2; n < 8; n *= 2) {
+      const nb = [];
+      for (let y = 0; y < n * 2; y++) { nb.push([]); for (let x = 0; x < n * 2; x++) nb[y].push(4 * b[y % n][x % n] + [0, 2, 3, 1][(y < n ? 0 : 2) + (x < n ? 0 : 1)]); }
+      b = nb;
+    }
+    return b.map((r) => r.map((v) => (v + 0.5) / 64));
+  })();
+  hash(x, y) { const n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return n - Math.floor(n); }
+  isoBox(w, theme, o) {
+    o = o || {};
+    const B = this.B8, W = 1.4, D = 0.92, H = 0.9, c = 0.866, s = 0.5, pad = 3, fp = o.open ? Math.ceil(w * 0.22) : 0;
+    const k = (w - pad * 2) / ((W + D) * c), cw = w + fp * 2, ox = pad + fp + D * c * k, oy = pad + fp + H * k, h = Math.ceil(oy + (W + D) * s * k + pad);
+    const pal = [theme === 'light' ? [42, 43, 48] : [11, 12, 15], [110, 82, 56], [132, 95, 65], [168, 132, 92], [207, 190, 160], [222, 215, 203]];
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(cw, h), px = img.data, tw = 0.075 * D, seam = 0.5 / k;
+    const lx0 = 0.15 * W, lx1 = 0.55 * W, lz0 = 0.22 * H, lz1 = 0.5 * H, rim = 1.2 / k;
+    const pick = (v, qx, py) => { const b = Math.floor(v), f = v - b + (this.hash(qx, py) - 0.5) * 0.16; return Math.max(0, Math.min(5, f > B[py & 7][qx & 7] ? b + 1 : b)); };
+    for (let py = 0; py < h; py++) for (let qx = 0; qx < cw; qx++) {
+      const u = (qx + 0.5 - ox) / (k * c), Y = (py + 0.5 - oy) / k; let v = -1;
+      let Aa = (Y + H) / s, x = (u + Aa) / 2, y = (Aa - u) / 2;
+      if (x >= 0 && x <= W && y >= 0 && y <= D) {
+        if (o.open) v = x < rim || y < rim || x > W - rim || y > D - rim ? 3.7 : 1.05 + 1.1 * Math.max(0, 1 - (x / W + y / D));
+        else { const dy = Math.abs(y - D / 2); v = dy < seam ? 0.75 : dy < tw ? 3.92 - 0.22 * (x / W) : 3.02 - 0.3 * (y / D) - 0.12 * (x / W); }
+      } else {
+        x = u + D; let z = (x + D) * s - Y;
+        if (x >= 0 && x <= W && z >= 0 && z <= H) v = x >= lx0 && x <= lx1 && z >= lz0 && z <= lz1 ? 4.94 - 0.14 * ((x - lx0) / (lx1 - lx0)) : 2.14 - 0.34 * (x / W) - 0.26 * (1 - z / H);
+        else { y = W - u; z = (W + y) * s - Y; if (y >= 0 && y <= D && z >= 0 && z <= H) v = !o.open && Math.abs(y - D / 2) < tw && z > 0.6 * H ? 3.62 - 0.4 * ((H - z) / (0.4 * H)) : 1.1 - 0.5 * (1 - z / H) - 0.12 * (y / D); }
+      }
+      if (v < 0) continue;
+      const col = pal[pick(v, qx, py)], i = (py * cw + qx) * 4; px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    if (o.open) {
+      const P = (X, Yw, Z) => [ox + (X - Yw) * c * k, oy + ((X + Yw) * s - Z) * k], f = D * 0.5, fs = f * Math.sin(0.5), fc = f * Math.cos(0.5);
+      const quad = (pts, col) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); ctx.strokeStyle = 'rgb(' + pal[0] + ')'; ctx.lineWidth = 1; ctx.stroke(); };
+      quad([P(0, 0, H), P(W, 0, H), P(W, -fs, H + fc), P(0, -fs, H + fc)], pal[3]);
+      quad([P(0, 0, H), P(0, D, H), P(-fs, D, H + fc), P(-fs, 0, H + fc)], pal[4]);
+      quad([P(0, D, H), P(W, D, H), P(W, D + fs, H + fc), P(0, D + fs, H + fc)], pal[2]);
+      quad([P(W, 0, H), P(W, D, H), P(W + fs, D, H + fc), P(W + fs, 0, H + fc)], pal[1]);
+      const d = ctx.getImageData(0, 0, cw, h); for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] >= 128 ? 255 : 0; ctx.putImageData(d, 0, 0);
+    }
+    const lc = (lx0 + lx1) / 2, lzc = (lz0 + lz1) / 2;
+    return { cv, w: cw, h, k, ox, oy, ax: ox + (W - D) * c * k, ay: oy + (W + D) * s * k, lx: ox - D * c * k, ly: oy + D * s * k, lab: { x: ox + (lc - D) * c * k, y: oy + ((lc + D) * s - lzc) * k } };
+  }
+  pfSprite() {
+    if (this.pfSp) return this.pfSp;
+    const w = 72, h = 44, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const g = cv.getContext('2d'), B = this.B8, P = (pts) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0] + 36, p[1] + 22) : g.moveTo(p[0] + 36, p[1] + 22))); g.closePath(); };
+    const nose = [32, 0], tl = [-30, -17], tc = [-20, 0], tb = [-30, 17], keel = [-26, 6];
+    P([nose, tl, tc]); g.fillStyle = '#FFFFFF'; g.fill();
+    P([nose, tc, tb]); g.fillStyle = '#EFEBE3'; g.fill();
+    g.save(); P([nose, tc, tb]); g.clip(); g.fillStyle = '#A9A398';
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const lx = x - 36, ly = y - 22, v = 0.08 + 0.32 * (ly / 17) + 0.18 * (1 - (lx + 30) / 62); if (v > B[y & 7][x & 7]) g.fillRect(x, y, 1, 1); }
+    g.restore();
+    g.save(); P([nose, tl, tc]); g.clip(); g.fillStyle = '#C9C3B8';
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const lx = x - 36, v = 0.12 * (1 - (lx + 30) / 62); if (v > B[y & 7][x & 7]) g.fillRect(x, y, 1, 1); }
+    g.restore();
+    P([nose, tc, keel]); g.fillStyle = '#DED7CB'; g.fill();
+    g.strokeStyle = '#2A2B30'; g.lineWidth = 1.2; g.lineJoin = 'round';
+    P([nose, tl, tc, tb]); g.stroke();
+    g.beginPath(); g.moveTo(68, 22); g.lineTo(16, 22); g.moveTo(68, 22); g.lineTo(10, 28); g.lineTo(16, 22); g.stroke();
+    return (this.pfSp = cv);
+  }
+  componentDidMount() {
+    this.onR = () => { const W = window.innerWidth, p = { wide: W >= 900, navWide: W >= 1100, stacked: W < 820, narrow: W < 640 }; if (Object.keys(p).some(k => p[k] !== this.state[k])) this.setState(p); };
+    this.onR(); window.addEventListener('resize', this.onR);
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const red = this.mq.matches;
+    try { this.setState({ boxSrc: this.isoBox(24, 'light').cv.toDataURL(), planeSrc: this.pfSprite().toDataURL(), reduced: red }); } catch (e) { console.warn(e); }
+    this.applyTheme();
+    if (red) this.setState({ intro: 2, beat: 11 });
+    else {
+      this.after(500, () => this.reply(800, { intro: 1 }, () => this.reply(700, { intro: 2 })));
+      this.beatIv = setInterval(() => { if (document.hidden || this.state.modal) return; let on = false; this.secVis.forEach(v => { if (v) on = true; }); if (on) this.setState(s => ({ beat: s.beat + 1 })); }, 850);
+    }
+    this.onKey = e => { if (e.key === 'Escape' && this.state.modal) this.setState({ modal: null }); };
+    window.addEventListener('keydown', this.onKey);
+    this.vis = new Map();
+    this.io = new IntersectionObserver(es => es.forEach(en => this.vis.set(en.target, en.isIntersecting)), { rootMargin: '80px' });
+    [this.heroCvRef.current, this.ctaCvRef.current].forEach(c => c && this.io.observe(c));
+    this.secVis = new Map();
+    this.sio = new IntersectionObserver(es => es.forEach(en => this.secVis.set(en.target, en.isIntersecting)));
+    ['loop', 'contrast', 'free-check', 'privacy'].forEach(id => { const el = document.getElementById(id); if (el) this.sio.observe(el); });
+    this.paintImgs();
+    this.dead = false; this.raf = requestAnimationFrame(this.loop);
+  }
+  paintImgs() {
+    const st = this.state; if (!st.boxSrc) return;
+    document.querySelectorAll('img[data-sbbox]').forEach(im => { if (im.getAttribute('src') !== st.boxSrc) im.setAttribute('src', st.boxSrc); });
+    document.querySelectorAll('img[data-sbplane]').forEach(im => { if (im.getAttribute('src') !== st.planeSrc) im.setAttribute('src', st.planeSrc); });
+  }
+  componentDidUpdate(pp, ps) {
+    this.applyTheme(); this.paintImgs();
+    const t = this.threadRef.current;
+    if (t && (ps.step !== this.state.step || ps.typing !== this.state.typing || ps.no !== this.state.no || ps.intro !== this.state.intro)) t.scrollTo({ top: t.scrollHeight, behavior: 'smooth' });
+    if (ps.mode !== 'phone' && this.state.mode === 'phone') setTimeout(() => this.phoneRef.current && this.phoneRef.current.focus({ preventScroll: true }), 60);
+    if (!ps.modal && this.state.modal) setTimeout(() => this.mPhoneRef.current && this.mPhoneRef.current.focus({ preventScroll: true }), 60);
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); clearInterval(this.beatIv); window.removeEventListener('resize', this.onR); window.removeEventListener('keydown', this.onKey); this.io && this.io.disconnect(); this.sio && this.sio.disconnect(); this.clear(); }
+  applyTheme() { document.documentElement.dataset.theme = (this.props.theme ?? 'light') === 'light' ? 'light' : 'graphite'; }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; }
+  after(ms, fn) { this.timers.push(setTimeout(fn, ms / (this.props.speed ?? 1))); }
+  reply(ms, patch, then) { this.setState({ typing: true }); this.after(ms, () => { this.setState(Object.assign({ typing: false }, patch)); if (then) then(); }); }
+  startWith(name, meta) {
+    this.clear();
+    this.setState({ intro: 2, step: 1, fileName: name, fileMeta: meta, mode: 'wait', no: false, typing: false, skipAsk: !!this.state.phone });
+    if (this.state.phone) this.runCheck(); else this.reply(800, { step: 2, mode: 'phone' });
+  }
+  runCheck() { this.after(500, () => this.reply(700, { step: Math.max(this.state.step, 4) }, () => this.reply(1600, { step: 5, mode: 'dispute' }))); }
+  // paper planes: same sprite as tryeverstock.com, dotted trails, each flight lands on a target
+  planes = [
+    { x: 0.5, y: 0.2, man: 'loop', r: 56, s: 1, sc: 1 },
+    { x: 0.44, y: 0.48, man: 'line', sc: 0.85 },
+    { x: 0.52, y: 0.72, man: 'ell', rx: 76, ry: 34, s: -1, sc: 0.92 },
+    { x: 0.4, y: 0.34, man: 'wave', sc: 0.9 },
+  ];
+  pos(P, T, W, H, tg, fromRight) {
+    const L = [W * (fromRight ? 0.62 + P.x * 0.5 : P.x), H * (fromRight ? 0.2 + P.y * 0.6 : P.y)], k = W >= 900 ? 1 : 0.6;
+    const S = fromRight ? [W + 70, L[1] - H * 0.08] : [L[0] - W * 0.18, -70];
+    const man = u => { const th = u * Math.PI * 2;
+      if (P.man === 'loop') return [L[0] + P.r * k * Math.sin(th), L[1] - P.s * P.r * k * (1 - Math.cos(th))];
+      if (P.man === 'ell') return [L[0] + P.rx * k * Math.sin(th), L[1] - P.s * P.ry * k * (1 - Math.cos(th))];
+      if (P.man === 'line') return [L[0] + (fromRight ? -1 : 1) * u * W * 0.12, L[1]];
+      return [L[0] + (fromRight ? -1 : 1) * u * W * 0.12, L[1] + Math.sin(th) * H * 0.04]; };
+    if (T < 0.8) { const p = T / 0.8, q = 1 - p, C = fromRight ? [L[0] + 90 * k, L[1]] : [L[0] - 40, L[1] - 60]; return [q * q * S[0] + 2 * q * p * C[0] + p * p * L[0], q * q * S[1] + 2 * q * p * C[1] + p * p * L[1]]; }
+    if (T < 2.2) return man((T - 0.8) / 1.4);
+    const E = man(1), p = Math.min(1, (T - 2.2) / 2), e = 0.35 * p + 0.65 * p * p;
+    return [E[0] + (tg[0] - E[0]) * e, E[1] + (tg[1] - E[1]) * e - Math.sin(e * Math.PI) * H * 0.06];
+  }
+  drawField(cv, key, tgEl, fromRight, dark, now) {
+    const g = cv.getContext('2d'), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const rk = key + 'R', rc = this[rk]; if (!rc || now - rc.t > 400) this[rk] = { t: now, cr: cv.getBoundingClientRect(), tr: tgEl && tgEl.getBoundingClientRect() }; const cr = this[rk].cr, tr = this[rk].tr;
+    const st = this[key] || (this[key] = { sched: this.planes.map((_, i) => ({ start: -1e9, next: i * 1.6 + 0.6 })) });
+    const t = now / 1000 * 0.55, sp = this.pfSprite(), base = w >= 900 ? 1.1 : 0.75;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const red = this.state.reduced;
+    const tg = i => tr ? [tr.left - cr.left + (fromRight ? tr.width * 0.5 : 8), tr.top - cr.top + (fromRight ? tr.height * 0.5 : tr.height * (0.3 + 0.12 * i))] : [w * 0.8, h * 0.5];
+    let fl = st.sched.filter(s => t - s.start < 4.6).length;
+    st.sched.forEach((s, i) => { if (!red && t >= s.next && t - s.start > 5.2) { if (fl < 2) { s.start = t; s.next = t + 3 + Math.random() * 3; fl++; } else s.next = t + 0.6; } });
+    g.fillStyle = dark ? 'rgba(236,234,228,0.30)' : 'rgba(22,23,27,0.24)';
+    st.sched.forEach((s, i) => {
+      const P = this.planes[i]; let T = red ? (i === 0 ? 1.5 : -1) : t - s.start; if (T < 0 || T > 4.6) return;
+      for (let u = Math.max(0, T - 1.8); u < T - 0.12; u += 0.05) { const d = this.pos(P, u, w, h, tg(i), fromRight); g.globalAlpha = Math.max(0, 1 - (T - u) / 1.8); g.fillRect(Math.round(d[0]) - 1, Math.round(d[1]) - 1, 2, 2); }
+      const a = T > 4 ? Math.max(0, 1 - (T - 4) / 0.4) : 1, p = this.pos(P, T, w, h, tg(i), fromRight), q = this.pos(P, Math.min(4.6, T + 0.02), w, h, tg(i), fromRight), sc = base * P.sc * (T > 3.4 ? 1 - (T - 3.4) * 0.35 : 1);
+      g.save(); g.globalAlpha = a; g.translate(p[0], p[1]); g.rotate(Math.atan2(q[1] - p[1], q[0] - p[0])); g.scale(sc, sc); g.imageSmoothingEnabled = false; g.drawImage(sp, -36, -22); g.restore();
+    });
+    g.globalAlpha = 1;
+  }
+  loop = now => {
+    if (this.dead) return; this.raf = requestAnimationFrame(this.loop); if (document.hidden || this.state.modal) return;
+    if (this.props.planes === false) { [this.heroCvRef.current, this.ctaCvRef.current].forEach(c => c && c.getContext('2d').clearRect(0, 0, c.width, c.height)); return; }
+    const h = this.heroCvRef.current, c = this.ctaCvRef.current, light = (this.props.theme ?? 'light') === 'light';
+    if (h && this.vis.get(h)) this.drawField(h, 'hf', this.heroPhoneRef.current, false, true, now);
+    if (c && this.vis.get(c)) this.drawField(c, 'cf', this.ctaBtnRef.current, true, !light, now);
+  };
+  renderVals() {
+    const light = (this.props.theme ?? 'light') === 'light';
+    const st = this.state, n = st.step, digits = st.phoneDraft.replace(/\D/g, '').length, b = st.beat;
+    const typer = on => on ? React.createElement('div', { style: { alignSelf: 'flex-start', marginTop: 8, display: 'flex', gap: 4, padding: '12px 14px', borderRadius: 18, background: '#E9E9EB', animation: 'sbIn 240ms cubic-bezier(.2,.8,.25,1) both' } }, [0, 1, 2].map(i => React.createElement('span', { key: i, style: { width: 7, height: 7, borderRadius: '50%', background: '#8E8E93', animation: 'sbTyping 1.1s ' + (i * 0.15) + 's infinite ease-in-out' } }))) : null;
+    // how it works: 4 steps x 3 beats + 3 hold
+    const hb = st.reduced ? 14 : b % 15, act = Math.min(3, Math.floor(hb / 3)), sub = hb % 3, shown = hb >= 12 ? 4 : (sub === 0 && act > 0 ? act : act + 1);
+    const autoTyping = typer(!st.reduced && hb < 12 && sub === 0 && act > 0);
+    const lit = i => i === act && hb < 12;
+    // comparison: 12 beats
+    const cb = st.reduced ? 11 : b % 12, scan = cb - 2;
+    const rowsDef = [{ bar: 1, w: '62%' }, { l: 'Line 7 · 24 × $38.50', a: '$1,024.00', f: 'Should be $924.00' }, { bar: 1, w: '48%' }, { l: 'Fuel surcharge', a: '$45.00', f: 'Terms say freight included' }, { bar: 1, w: '56%' }];
+    const mk = withSide => rowsDef.map((r, i) => { const done = withSide && scan >= i, cur = withSide && scan === i, flag = !!r.f && done;
+      return { isBar: !!r.bar, isLine: !r.bar, w: r.w || '0', label: r.l || '', amt: r.a || '', flag, flagText: r.f || '', amtC: flag ? '#96590A' : '#1A1B1F', strike: flag ? 'line-through' : 'none', bg: cur ? 'rgba(11,95,208,0.10)' : flag ? 'rgba(150,89,10,0.08)' : 'transparent' }; });
+    // ladder: unlocked count cycles 1..4
+    const lb = st.reduced ? 7 : b % 10, unl = lb < 2 ? 1 : lb < 4 ? 2 : lb < 6 ? 3 : 4;
+    const L = [['01', 'One bill', 'Line math, duplicates, and fees that contradict the terms.'], ['02', 'Add a second bill', 'Price drift between bills.'], ['03', 'Add a packing slip', 'Billed quantity against what arrived.'], ['04', 'Add the PO', 'The full check: what you ordered, what arrived, what you were billed.']];
+    const ladder = L.map((c, i) => { const on = i < unl, fresh = i === unl - 1;
+      return { n: c[0], title: c[1], body: c[2], tag: i === 0 ? 'Start here' : on ? 'Unlocked' : 'Send to unlock', on, off: !on, op: on ? 1 : 0.62, tf: fresh ? 'translateY(-4px)' : 'none', border: fresh ? 'rgb(var(--jade) / 0.6)' : 'rgb(var(--ink) / 0.14)', shadow: fresh ? '0 24px 40px -28px rgba(0,0,0,0.45)' : 'none', docs: Array.from({ length: i + 1 }, (_, k) => k) }; });
+    // privacy: 8 beats
+    const pb = st.reduced ? 6 : b % 8, red1 = pb >= 2;
+    const m = st.modal, sent = st.mSent, md = st.mPhone.replace(/\D/g, '').length;
+    return {
+      tone: light ? 'light' : 'dark', isLight: light, isDark: !light,
+      channel: this.props.channel ?? 'iMessage',
+      wide: st.wide, navWide: st.navWide, notNavWide: !st.navWide, narrow: st.narrow, notNarrow: !st.narrow, copyOrder: st.stacked ? 2 : 0, loopTextOrder: st.stacked ? -1 : 0,
+      threadRef: this.threadRef, phoneRef: this.phoneRef, fileRef: this.fileRef, mPhoneRef: this.mPhoneRef,
+      heroCvRef: this.heroCvRef, ctaCvRef: this.ctaCvRef, heroPhoneRef: this.heroPhoneRef, ctaBtnRef: this.ctaBtnRef,
+      
+      i1: st.intro >= 1, i2: st.intro >= 2,
+      isIdle: n === 0 && st.intro >= 2, s1: n >= 1, s2: n >= 2 && !st.skipAsk, s3: n >= 3 && !st.skipAsk, s4: n >= 4, s5: n >= 5, sNo: st.no, s6: n >= 6, s7: n >= 7, s8: n >= 8, s9: n >= 9,
+      dFile: n >= 1 && n <= 2 && !st.no, dPhone: n >= 3 && n <= 5 && !st.skipAsk && !st.no, dNo: st.no, dYes: n >= 6 && n <= 7, dSend: n >= 8,
+      typing: typer(st.typing),
+      fileName: st.fileName, fileMeta: st.fileMeta, phone: st.phone, phoneDraft: st.phoneDraft,
+      cAttach: st.mode === 'attach', cPhone: st.mode === 'phone', cWait: st.mode === 'wait', cDispute: st.mode === 'dispute', cSend: st.mode === 'send', cDone: st.mode === 'done',
+      phoneBad: digits < 7, sendOp: digits < 7 ? 0.35 : 1,
+      pickFile: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) { const ph = this.heroPhoneRef.current; if (ph && ph.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'smooth' }); this.startWith(f.name, Math.max(1, Math.round(f.size / 1024)) + ' KB'); } },
+      useSample: () => this.startWith('INV-4471.pdf', 'Meridian Supply · sample'),
+      setPhone: e => this.setState({ phoneDraft: e.target.value }),
+      submitPhone: e => { e.preventDefault(); if (digits < 7) return; this.setState({ step: 3, phone: st.phoneDraft.trim(), mode: 'wait' }); this.runCheck(); },
+      sayYes: () => { this.setState({ step: 6, mode: 'wait' }); this.after(300, () => this.reply(1200, { step: 7, mode: 'send' })); },
+      sayNo: () => { this.setState({ mode: 'wait' }); this.after(200, () => this.setState({ no: true, mode: 'done' })); },
+      saySend: () => { this.setState({ step: 8, mode: 'wait' }); this.after(300, () => this.reply(1000, { step: 9, mode: 'done' })); },
+      reset: () => { this.clear(); this.setState({ step: 0, intro: 2, fileName: '', fileMeta: '', typing: false, no: false, mode: 'attach' }); },
+      startFromCta: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); if (this.state.step === 0 && this.fileRef.current) this.fileRef.current.click(); },
+      a0: shown >= 1, a1: shown >= 2, a2: shown >= 3, a3: shown >= 4, ad0: shown === 1, ad2: shown === 3, ad3: shown >= 4, autoTyping,
+      lo0: lit(0) || hb >= 12 ? 1 : 0.62, lo1: lit(1) || hb >= 12 ? 1 : 0.62, lo2: lit(2) || hb >= 12 ? 1 : 0.62, lo3: lit(3) || hb >= 12 ? 1 : 0.62,
+      lb0: lit(0) ? 0.8 : 0.14, lb1: lit(1) ? 0.8 : 0.14, lb2: lit(2) ? 0.8 : 0.14, lb3: lit(3) ? 0.8 : 0.14,
+      woRows: mk(false), wiRows: mk(true), woStamp: cb >= 4, woStatus: cb >= 4 ? 'Paid' : 'Bill in', woNoneOp: cb >= 4 ? 1 : 0.15,
+      wiDot_idle: scan < 0, wiDot_active: scan >= 0 && scan < 5, wiDot_success: scan >= 5, wiStatus: scan < 0 ? 'Bill in' : scan < 5 ? 'Checking' : 'Dispute drafted', wiCreditOp: scan >= 5 ? 1 : 0.15,
+      ladder,
+      pvS: red1 ? 'scaleX(1)' : 'scaleX(0)', pvDot_idle: pb < 2, pvDot_active: pb >= 2 && pb < 4, pvDot_success: pb >= 4, pvStatus: pb < 2 ? 'Your copy' : pb < 4 ? 'Redacting' : 'Redacted copy sent',
+      modalOpen: !!m, mIsSignup: m === 'signup', mIsSignin: m === 'signin', mForm: !sent, mDone: sent,
+      mKicker: m === 'signin' ? 'Sign in' : 'Setup is one text',
+      mTitle: sent ? 'Check your texts.' : m === 'signin' ? 'Welcome back.' : 'What is your number?',
+      mBody: sent ? (m === 'signin' ? 'stockbot texted you a sign in code.' : 'stockbot sent the first text. Reply there to finish setup.') : (m === 'signin' ? 'Enter your number. stockbot texts you a code.' : 'Enter your number. stockbot texts you first and sets up in the thread.'),
+      mCta: m === 'signin' ? 'Text me a code' : 'Text me', mPhone: st.mPhone, mBad: md < 7, mOp: md < 7 ? 0.4 : 1,
+      mSetPhone: e => this.setState({ mPhone: e.target.value }),
+      mSubmit: e => { e.preventDefault(); if (md >= 7) this.setState({ mSent: true }); },
+      openSignup: () => this.setState({ modal: 'signup', mSent: false }),
+      openSignin: () => this.setState({ modal: 'signin', mSent: false }),
+      closeModal: () => this.setState({ modal: null }),
+      stop: e => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

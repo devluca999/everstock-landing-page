@@ -1,0 +1,20 @@
+/* Motion is enhancement, never foundation. Every state must be legible from one still frame.
+   Anything listed here has a reduced-motion counterpart in foundations/base.css. */
+:root{
+  --dur-instant:90ms; /* @kind other */
+  --dur-fast:140ms; /* @kind other */
+  --dur-base:220ms; /* @kind other */
+  --dur-slow:420ms; /* @kind other */
+  --dur-demote:640ms; /* @kind other */ /* center-stage module shrinking into the filmstrip */
+  --dur-breathe:5200ms; /* @kind other */ /* ambient presence pulse */
+  --dur-beam:3400ms; /* @kind other */ /* particle travel along a beam */
+
+  --ease-standard:cubic-bezier(.2,.8,.25,1); /* @kind other */
+  --ease-material:cubic-bezier(.65,0,.35,1); /* @kind other */ /* glass → chrome commit */
+  --ease-exit:cubic-bezier(.4,0,1,1); /* @kind other */
+  --ease-enter:cubic-bezier(0,0,.2,1); /* @kind other */
+
+  --hover-lift:-1px; /* @kind other */
+  --press-scale:0.985; /* @kind other */
+  --tilt-max:6deg; /* @kind other */ /* hub tile magnetism ceiling */
+}

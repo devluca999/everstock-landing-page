@@ -1,0 +1,34 @@
+:root{
+  --space-0:0px;
+  --space-1:2px;
+  --space-2:4px;
+  --space-3:6px;
+  --space-4:8px;
+  --space-5:12px;
+  --space-6:16px;
+  --space-7:20px;
+  --space-8:24px;
+  --space-9:32px;
+  --space-10:40px;
+  --space-11:56px;
+  --space-12:72px;
+  --space-13:96px;
+
+  /* Component rhythm */
+  --pad-control-x:12px;
+  --pad-control-y:7px;
+  --pad-panel:16px;
+  --pad-panel-lg:24px;
+  --gap-inline:8px;
+  --gap-stack:12px;
+  --gap-section:32px;
+
+  /* Control heights — dense by design */
+  --control-h-sm:26px;
+  --control-h-md:32px;
+  --control-h-lg:40px;
+
+  /* The beam/grid field pitch */
+  --grid-pitch:56px; /* @kind spacing */
+  --grid-pitch-major:224px; /* @kind spacing */
+}

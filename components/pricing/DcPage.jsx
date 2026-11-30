@@ -22,7 +22,7 @@ import defaults from "./generated/props.json";
 import bakes from "./generated/bakes.json";
 import { createDcPage } from "../dc/host";
 import { BILLING_FAQ, FOUNDING, FOUNDING_CLOSE, baseSeatsAnswer, plan, priceFor, sceneNote, seatsRow, tierHeader, usd } from "@/lib/pricing.config";
-import { CLAIM_HREF, DEMO_HREF, billCheckNote, claimLabel, currentSeats, loadSeats, onSeats, openBillCheck, openClaim, openDemo, seatsLine } from "@/lib/cta";
+import { CLAIM_HREF, DEMO_HREF, billCheckNote, claimLabel, signInHref, stockbotHref, currentSeats, loadSeats, onSeats, openBillCheck, openClaim, openDemo, seatsLine } from "@/lib/cta";
 
 const ctaOf = (e) => (e && e.currentTarget && e.currentTarget.getAttribute && e.currentTarget.getAttribute("data-cta")) || "other";
 
@@ -84,6 +84,10 @@ const extend = (DesignLogic) =>
         seatsLine: seatsLine(currentSeats()),
         prFoundingMo: `${usd(FOUNDING.monthly)}/mo`,
         billCheckNote: billCheckNote(),
+        signInUrl: signInHref(),
+        stockbotUrl: stockbotHref() || "",
+        hasStockbot: !!stockbotHref(),
+        openBillCheck: this.openBillCheck,
         prCloseLine: FOUNDING_CLOSE.line(),
         faqBaseSeats: baseSeatsAnswer(),
         faqCancel: BILLING_FAQ[0].a,

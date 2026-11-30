@@ -97,8 +97,8 @@ export const PLANS: Plan[] = [
   {
     id: "enterprise",
     name: "Enterprise",
-    monthly: 2500,
-    from: true,
+    // "Talk to us" until Luca sets the figure (2026-11-25; it was "From $2,500/mo")
+    monthly: null,
     yearly: false,
     terms: {
       monthly: "Annual contract, billed quarterly or annually. Custom pricing.",
@@ -119,7 +119,7 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** What a plan card shows for a billing view. */
 export function priceFor(p: Plan, billing: Billing) {
-  if (p.monthly === null) return { amount: "Custom", per: "", pre: "", billed: "", seat: "" };
+  if (p.monthly === null) return { amount: "Talk to us", per: "", pre: "", billed: "", seat: "" };
   const yearly = billing === "yearly" && p.yearly;
   const amount = usd(yearly ? perMonthOfYearly(p.monthly) : p.monthly);
   const billed = yearly ? `Billed ${usd(yearlyTotal(p.monthly))} yearly` : "";
@@ -164,7 +164,7 @@ export function foundingTerms() {
 
 /**
  * The free entry row (eBRAiN strategies/bill-check-funnel-gtm, 2026-11-24): the bill check is
- * free, needs no account and asks for two bills from the same supplier. It is not a plan: it
+ * free, needs no account and takes one supplier bill (Luca, 2026-11-25). It is not a plan: it
  * has no price to bill, so it sits outside PLANS. Copy only what the check does today: price
  * changes against the buyer's own bills, duplicates, and with a packing slip, items billed
  * beyond what arrived. Never the cross-supplier comparison until Jordi confirms its tests.
@@ -172,7 +172,7 @@ export function foundingTerms() {
 export const FREE_CHECK = {
   name: "Free bill check",
   amount: "$0",
-  line: "Send two bills from the same supplier. stockbot reads them and shows what changed. No account, no card.",
+  line: "Upload one supplier bill. stockbot reads every line and shows what it found, money first. No account, no card.",
 };
 
 /** The founding close at the end of the pricing section (home) and the stockbot strip (/pricing). */

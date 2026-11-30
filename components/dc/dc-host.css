@@ -29,3 +29,23 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
   [data-tier-row] > [data-tier-text] { grid-column: 1 / -1 !important; }
   [data-tier-row] > [data-tier-cta] { grid-column: 1 / -1 !important; grid-row: auto !important; justify-self: start !important; padding-top: 10px !important; }
 }
+
+/* Pricing header (Luca, 2026-11-25): paper planes fly in and out of the header's empty space.
+   Each [data-plane-x] spans the header and slides across it (so % = header width); its child bobs
+   up and down and banks. Fades in and out at the edges, the overlay clips, so nothing overflows.
+   Under reduced motion the flying planes go and the still plane on the ladder's corner shows. */
+@keyframes es-plane-x { from { transform: translateX(-8%); } to { transform: translateX(104%); } }
+@keyframes es-plane-x-rev { from { transform: translateX(104%); } to { transform: translateX(-8%); } }
+@keyframes es-plane-y {
+  0% { transform: translateY(0) rotate(-4deg); }
+  25% { transform: translateY(-26px) rotate(-12deg); }
+  50% { transform: translateY(6px) rotate(6deg); }
+  75% { transform: translateY(-14px) rotate(-8deg); }
+  100% { transform: translateY(0) rotate(-4deg); }
+}
+@keyframes es-plane-fade { 0%, 4% { opacity: 0; } 12%, 84% { opacity: 1; } 94%, 100% { opacity: 0; } }
+[data-plane-still] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-plane-x] { display: none !important; }
+  [data-plane-still] { display: inline; }
+}

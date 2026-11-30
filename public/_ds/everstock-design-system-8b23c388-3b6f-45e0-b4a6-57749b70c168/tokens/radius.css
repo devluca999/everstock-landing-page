@@ -1,0 +1,11 @@
+:root{
+  /* Tight radii read precision-engineered, not soft-consumer.
+     Glass and chrome surfaces live in the 4–8px band. Nothing above 12px
+     except deliberately pill-shaped elements (the floating input, status pills). */
+  --radius-xs:3px;
+  --radius-sm:5px;
+  --radius-md:7px;
+  --radius-lg:10px;
+  --radius-xl:12px;
+  --radius-pill:999px;
+}

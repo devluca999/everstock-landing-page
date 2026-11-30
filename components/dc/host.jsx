@@ -16,6 +16,13 @@ import React from "react";
 const h = React.createElement;
 const Fragment = React.Fragment;
 
+/* The design writes SVG/HTML attributes as markup does (stroke-width, autocomplete). React renders
+   them either way but warns in dev ("Invalid DOM property"), so map them to React's names once,
+   at compile time. data-* and aria-* stay as they are. */
+const PROP_NAMES = { autocomplete: "autoComplete", for: "htmlFor" };
+const reactProp = (k) =>
+  PROP_NAMES[k] || (k.includes("-") && !/^(data|aria)-/.test(k) ? k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) : k);
+
 /* ---------- logic base (src/logic.ts) ---------- */
 class StreamableLogic {
   constructor(props) {
@@ -81,7 +88,7 @@ export function createDcPage({ name, tree, defaults, dcrt, defineLogic, extend }
       const kids = node.kids.map(build);
       return (vals, ctx, key) => (valGet(vals) ? h(Fragment, { key }, kids.map((b, j) => b(vals, ctx, j))) : null);
     }
-    const getters = node.props.map(([k, raw]) => [k, compileAttr(raw)]);
+    const getters = node.props.map(([k, raw]) => [reactProp(k), compileAttr(raw)]);
     const kids = node.kids.map(build);
     return (vals, ctx, key) => {
       const props = { key };

@@ -13,7 +13,7 @@ import { useState } from "react";
 import { CHANNELS, CLAIM_TEAM, HEADACHES, USES_TODAY } from "@/convex/forms";
 import { HONEYPOT } from "@/lib/intake";
 import { FOUNDING, plan, usd } from "@/lib/pricing.config";
-import { CLAIM_HASHES, currentSeats, isBillCheckCta, loadSeats, openClaim, openDemo, rememberLead, seatsLine } from "@/lib/cta";
+import { CLAIM_HASHES, currentSeats, loadSeats, openClaim, openDemo, rememberLead, seatsLine } from "@/lib/cta";
 import { attribution, post, useDialog } from "./useDialog";
 import "./forms.css";
 
@@ -27,7 +27,7 @@ const FIT: Record<string, string> = {
 };
 
 type Phase = "form" | "sending" | "sent";
-type Claim = { id: string; submission: number; email: string; name: string; planFit: string | null };
+type Claim = { id: string; submission: number; email: string; name: string; planFit: string | null; wantsDemo: boolean };
 
 export default function ClaimDialog() {
   const [phase, setPhase] = useState<Phase>("form");
@@ -72,6 +72,7 @@ export default function ClaimDialog() {
         website: val("website"),
         phone: val("phone"),
         smsConsent: f.get("smsConsent") === "on",
+        wantsDemo: f.get("wantsDemo") === "on",
         heardFrom: askHeard ? val("heardFrom") : "",
         [HONEYPOT]: val(HONEYPOT),
         page: location.pathname,
@@ -84,7 +85,7 @@ export default function ClaimDialog() {
       const name = val("name");
       const email = val("email").toLowerCase();
       rememberLead({ name, email });
-      setClaim({ id: c?.id ?? "", submission: c?.submission ?? 0, email, name, planFit: (j.planFit as string) ?? null });
+      setClaim({ id: c?.id ?? "", submission: c?.submission ?? 0, email, name, planFit: (j.planFit as string) ?? null, wantsDemo: f.get("wantsDemo") === "on" });
       setPhase("sent");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -143,7 +144,7 @@ export default function ClaimDialog() {
                 <span className="es-f-stamp">Claimed</span>
               </div>
               {claim.planFit && FIT[claim.planFit] ? <p className="es-f-fit">{FIT[claim.planFit]}</p> : null}
-              {claim.planFit === "Book a demo" ? (
+              {claim.planFit === "Book a demo" || claim.wantsDemo ? (
                 <div>
                   <button
                     type="button"
@@ -153,7 +154,7 @@ export default function ClaimDialog() {
                       openDemo("claim-success");
                     }}
                   >
-                    Book a demo
+                    {claim.wantsDemo ? "Pick a demo time" : "Book a demo"}
                   </button>
                 </div>
               ) : null}
@@ -213,9 +214,6 @@ export default function ClaimDialog() {
             </div>
           ) : (
             <form className="es-f-form" onSubmit={submit} noValidate={false}>
-              {isBillCheckCta(meta.cta) ? (
-                <p className="es-f-note">The free bill check opens soon. Claim your spot and Everstock emails you when it does.</p>
-              ) : null}
               <div className="es-f-line">
                 <label htmlFor="cl-name">First name</label>
                 <input id="cl-name" name="name" type="text" required autoComplete="given-name" autoFocus />
@@ -268,6 +266,10 @@ export default function ClaimDialog() {
                   <span>OK to text me about my Everstock setup</span>
                 </label>
               ) : null}
+              <label className="es-f-check">
+                <input type="checkbox" name="wantsDemo" />
+                <span>I&apos;d also like a 30 minute demo with the founders</span>
+              </label>
               {askHeard ? (
                 <div className="es-f-line">
                   <label htmlFor="cl-heard">

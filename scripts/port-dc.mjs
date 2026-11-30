@@ -2,7 +2,7 @@
 /**
  * Ports a Claude Design `.dc.html` page into the Next.js app without retyping it.
  *
- *   node scripts/port-dc.mjs v9|pricing   (see PAGES below; `npm run port` runs both)
+ *   node scripts/port-dc.mjs v9|pricing|stockbot   (see PAGES below; `npm run port` runs all three)
  *
  * The design runs on the dc-runtime (support.js): a template compiled at runtime into
  * React elements, driven by a logic class. This script does the compile step ahead of
@@ -37,6 +37,7 @@ import * as claim from "./port-patches/claim.mjs";
 import * as pricingBilling from "./port-patches/pricing-billing.mjs";
 import * as claims from "./port-patches/claims.mjs";
 import * as funnel from "./port-patches/funnel.mjs";
+import * as coneDrop from "./port-patches/cone-drop.mjs";
 const V9_AREAS = [v9Capabilities, v9Workflows, v9Plan, v9Footer, v9Industries, v9Ctas, v9App];
 /* Site-side patches shared by both pages. */
 const NO_LEGAL_NAV = {
@@ -143,6 +144,7 @@ const PAGES = {
       ...claim.home.logicPatches,
       ...claims.home.logicPatches,
       ...funnel.home.logicPatches,
+      ...coneDrop.home.logicPatches,
     ],
     templatePatches: [
       {
@@ -162,7 +164,7 @@ const PAGES = {
         replace: `<p aria-hidden="true" style="margin:0 0 clamp(2px,0.5svh,6px);font-family:'General Sans','Space Grotesk',sans-serif;font-weight:400;font-size:clamp(14px,2.45vw,44px);line-height:1.1;letter-spacing:0.015em;color:rgb(var(--ink) / 0.7);">Stay in stock with</p>`,
       },
       {
-        why: "Links: the footer's 'How it works' points at #how-it-works, which v9 hides; the top nav's goes to #workflows, so this one does too",
+        why: "Links: the footer's 'How it works' points at #how-it-works, which v9 hides; the top nav goes to the same place (funnel.mjs moves both to #capabilities)",
         find: 'href="#how-it-works"',
         replace: 'href="#workflows"',
       },
@@ -172,7 +174,7 @@ const PAGES = {
       ...funnel.home.templatePatches,
     ],
     // the sections v9 shows, in order (the older ones are still in the design at zero height)
-    seo: { sections: ["top", "integrations", "bill-check", "problem", "capabilities", "workflows", "industries", "plan", "pricing", "stock-plan", "cta"] },
+    seo: { sections: ["top", "integrations", "problem", "capabilities", "who-its-for", "industries", "claims", "plan", "pricing", "stock-plan", "cta"] },
     hrefBindings: {
       ...CTA_BINDINGS,
       "Pricing.dc.html": "/pricing",
@@ -214,9 +216,49 @@ const PAGES = {
       ...CTA_BINDINGS,
       "Everstock%20v9.dc.html": "/",
       // v8 hides #how-it-works; its own nav sends "How it works" to #workflows
-      "Everstock%20v9.dc.html#how-it-works": "/#workflows",
+      "Everstock%20v9.dc.html#how-it-works": "/#capabilities",
       "Everstock%20v9.dc.html#industries": "/#industries",
     },
+  },
+  // stockbot.tryeverstock.com (Claude Design "Stockbot.dc.html"), served at /stockbot and, on the
+  // stockbot host, at / (proxy.ts). Site-side wiring lives in components/stockbot/DcPage.jsx.
+  stockbot: {
+    seo: { sections: ["top", "loop", "contrast", "free-check", "privacy", "start"] },
+    src: "mockup/stockbot/Stockbot.dc.html",
+    runtime: "mockup/v9/support.js",
+    out: "components/stockbot/generated",
+    logicPatches: [
+      {
+        why: "Stockbot: the thread scrolls to its newest message from componentDidUpdate(pp, ps), but the runtime never passes prevState (in Claude Design too), so it threw and the result stayed below the fold; the logic keeps its own last state instead. Carry into the design, then delete",
+        find: "  componentDidUpdate(pp, ps) {\n    this.applyTheme(); this.paintImgs();",
+        replace: "  componentDidUpdate(pp, ps) {\n    ps = ps || this.__ps || this.state; this.__ps = { ...this.state };\n    this.applyTheme(); this.paintImgs();",
+      },
+    ],
+    templatePatches: [
+      {
+        why: "Stockbot: the thread's messages kept the default flex-shrink, so a long thread squeezed them (the result card collapsed and hid the money) instead of scrolling; app/stockbot/page.tsx pins them at their height. Carry into the design, then delete",
+        find: '<div ref="{{ threadRef }}" style="flex:1;',
+        replace: '<div ref="{{ threadRef }}" data-sb-thread="true" style="flex:1;',
+      },
+      {
+        why: "Stockbot: the note under the hero phone is for visitors, not the design review",
+        find: "Design draft. The result shown is a sample.",
+        replace: "Example thread. The result shown is a sample.",
+      },
+      {
+        why: "Stockbot (Luca, 2026-11-30): the dither box is stockbot's logo (eBRAiN decisions/stockbot-experience-2026-11-18); it sits in the nav before the wordmark. public/brand/stockbot-box.png is the app's BoxIllustration draw(48) in Default-dark (qa/stockbot-avatar/make_stockbot_avatar.py), transparent, cropped to 39x35; never redraw it. Phone sizing is in app/stockbot/page.tsx. Carry into Claude Design, then delete",
+        find: /(aria-label="stockbot home" style="display:flex;align-items:center;)([^"]*">)stockbot<\/a>/g,
+        count: 1,
+        replace: (_m, a, b) => `${a}gap:10px;${b}<img data-sb-mark="true" src="/brand/stockbot-box.png" alt="" width="39" height="35" style="display:block;flex:none;width:39px;height:35px;image-rendering:pixelated;">stockbot</a>`,
+      },
+      {
+        why: "Stockbot (Luca, 2026-11-30): the contact photo in both threads is the app's own avatar (public/brand/stockbot-avatar.png, byte-identical to the app's), not the v9 box. Carry into Claude Design, then delete",
+        find: /background:#E8E4DA;([^">]*">)<img data-sbbox="true" alt="" style="display:block;width:31px;height:auto;image-rendering:pixelated;">/g,
+        count: 2,
+        replace: (_m, rest) => `background:#16171B;${rest}<img src="/brand/stockbot-avatar.png" alt="" width="40" height="40" style="display:block;width:40px;height:40px;">`,
+      },
+    ],
+    hrefBindings: {},
   },
 };
 
@@ -377,6 +419,13 @@ function walk(node) {
   const tag = node.tagName.toLowerCase();
   if (tag === "sc-for") return { t: "for", list: attr("list") || "", as: attr("as") || "item", kids: kids() };
   if (tag === "sc-if") return { t: "if", value: attr("value") || "", kids: kids() };
+  // the design system's StatusDot (_ds_bundle.js) is one span with state classes; the stockbot page
+  // uses it with literal props only, styled by the design system's patterns.css
+  if (tag === "x-import" && /\.StatusDot$/.test(attr("component-from-global-scope") || "")) {
+    const st = attr("state") || "idle", pulse = /^\{\{\s*true\s*\}\}$|^true$/.test(attr("pulse") || "");
+    if (/\{\{/.test(st)) throw new Error("StatusDot: bound state is not supported");
+    return { t: "el", tag: "span", props: [["className", ["es-dot", "es-dot-" + st, pulse ? "es-dot-pulse" : ""].filter(Boolean).join(" ")]], kids: [] };
+  }
   if (tag === "x-import" || tag === "dc-import" || tag === "sc-helmet") throw new Error("unsupported: <" + tag + ">");
 
   const props = [];
